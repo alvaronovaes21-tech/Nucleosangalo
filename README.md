@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-O site abre em `http://localhost:4321/Nucleosangalo/`.
+O site abre em `http://localhost:4321/`.
 
 ```bash
 npm test
@@ -19,8 +19,8 @@ npm run preview
 
 ## Antes de publicar
 
-O build estático usa `https://alvaronovaes21-tech.github.io/Nucleosangalo/`. O workflow `.github/workflows/deploy.yml` publica a branch `main` no GitHub Pages.
+O domínio configurado é `nucleosangalo.com.br`, nos arquivos `CNAME` e `public/CNAME`. O build usa `https://nucleosangalo.com.br/` e o workflow `.github/workflows/deploy.yml` publica a branch `main` no GitHub Pages.
 
-Não há domínio próprio no repositório. Quando existir, defina `SITE_URL` com o endereço HTTPS, sem barra no final, e crie `public/CNAME` só com o domínio, sem `https://`. O Astro copia esse arquivo para a pasta publicada e a base volta a ser `/`.
+O Astro copia `public/CNAME` para a pasta publicada. `SITE_URL` só é necessário para substituir esse domínio.
 
 O passo a passo de conteúdo, fotografias, formulário, painel futuro e segurança está em `docs/operacao-e-seguranca.md`.

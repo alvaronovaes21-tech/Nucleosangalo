@@ -21,8 +21,8 @@ jobs:
       - name: Install, build, and upload your site
         uses: withastro/action@v6
         env:
-          # Opcional. Domínio próprio em Settings → Secrets and variables → Actions → Variables.
-          # Vazio: https://alvaronovaes21-tech.github.io/Nucleosangalo/
+          # Opcional. Substitui o domínio de public/CNAME.
+          # Vazio: usa public/CNAME (nucleosangalo.com.br).
           SITE_URL: ${{ vars.SITE_URL }}
 
   deploy:

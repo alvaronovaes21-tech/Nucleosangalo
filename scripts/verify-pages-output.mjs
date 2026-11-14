@@ -23,6 +23,12 @@ if (!existsSync(dist)) {
   process.exit(1);
 }
 
+if (existsSync('CNAME') && existsSync('public/CNAME')) {
+  if (!readFileSync('CNAME').equals(readFileSync('public/CNAME'))) {
+    note(failures, 'CNAME e public/CNAME estão diferentes.');
+  }
+}
+
 const sourceCname = 'public/CNAME';
 const publishedCname = join(dist, 'CNAME');
 if (!existsSync(sourceCname)) {

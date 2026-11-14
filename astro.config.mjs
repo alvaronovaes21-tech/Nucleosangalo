@@ -1,9 +1,27 @@
+import { existsSync, readFileSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { loadEnv } from 'vite';
 
 const env = loadEnv(process.env.NODE_ENV ?? '', process.cwd(), '');
-const configured = (env.SITE_URL || process.env.SITE_URL || '').trim().replace(/\/+$/, '');
+
+function readCnameHost() {
+  for (const file of ['public/CNAME', 'CNAME']) {
+    if (!existsSync(file)) continue;
+    const host = readFileSync(file, 'utf8').trim().split(/\s+/)[0];
+    if (host) return host;
+  }
+  return '';
+}
+
+const cnameHost = readCnameHost();
+const configured = (
+  env.SITE_URL ||
+  process.env.SITE_URL ||
+  (cnameHost ? `https://${cnameHost}` : '')
+)
+  .trim()
+  .replace(/\/+$/, '');
 
 const githubPagesOrigin = 'https://alvaronovaes21-tech.github.io';
 const githubPagesBase = '/Nucleosangalo';
@@ -38,6 +56,10 @@ if (configured && !parsed) {
 
 const site = customDomain ? parsed.origin : githubPagesOrigin;
 const base = customDomain ? undefined : githubPagesBase;
+
+if (customDomain && !(env.SITE_URL || process.env.SITE_URL)) {
+  console.log(`\n[nucleo-sangalo] Domínio publicado a partir do CNAME: ${site}\n`);
+}
 
 const directives = [
   "default-src 'self'",
