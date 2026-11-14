@@ -18,7 +18,7 @@ if (!service) throw new Error('Serviço não encontrado.');
 
 const category = categories.find((item) => item.id === service.category);
 const related = relatedServices(service.slug);
-const origin = Astro.site ?? new URL('http://localhost:4321');
+const origin = Astro.site ?? new URL('https://alvaronovaes21-tech.github.io');
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
@@ -28,7 +28,7 @@ const schema = {
   provider: {
     '@type': 'Organization',
     name: 'Núcleo San’Galo de Desenvolvimento',
-    url: new URL('/', origin).href,
+    url: new URL(url('/'), origin).href,
   },
 };
 ---

@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/verify-pages-output.mjs",
     "preview": "astro preview",
     "test": "node --test src/lib/paths.test.ts src/lib/safe-url.test.ts src/lib/contact-validation.test.ts src/server/receive-contact.test.ts"
   },

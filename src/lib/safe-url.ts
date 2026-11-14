@@ -1,3 +1,5 @@
+import { asset } from './paths.ts';
+
 export function isLocalImage(src: string | null | undefined): src is string {
   if (!src) return false;
   if (!src.startsWith('/') || src.startsWith('//')) return false;
@@ -26,5 +28,5 @@ export function publishedImage(
   if (!isLocalImage(src)) return null;
   const text = alt?.trim() ?? '';
   if (text.length < 3) return null;
-  return { src, alt: text };
+  return { src: asset(src), alt: text };
 }

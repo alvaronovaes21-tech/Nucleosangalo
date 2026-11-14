@@ -1,8 +1,9 @@
 ---
 import { site } from '../data/site';
+import { asset } from '../lib/paths';
 import { isLocalImage } from '../lib/safe-url';
 
-const logoSrc = isLocalImage(site.logo) ? site.logo : null;
+const logoSrc = isLocalImage(site.logo) ? asset(site.logo) : null;
 const wordmark = Boolean(logoSrc && site.logoIncludesWordmark);
 ---
 

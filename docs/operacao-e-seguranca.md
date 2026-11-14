@@ -135,9 +135,9 @@ Até lá, a atualização é feita nos arquivos desta pasta e publicada em um no
 
 ## O que falta antes do ar
 
-1. Domínio em `SITE_URL` e novo build.
+1. No GitHub Pages, o endereço padrão é `https://alvaronovaes21-tech.github.io/Nucleosangalo/` enquanto `SITE_URL` estiver vazio. Domínio próprio: `SITE_URL` em HTTPS, arquivo `public/CNAME` e DNS; depois um novo build.
 2. Certificado HTTPS e redirecionamento de HTTP para HTTPS no provedor.
-3. Confirmar os cabeçalhos de segurança no provedor escolhido. O arquivo `_headers` não vale para todo tipo de hospedagem.
+3. Confirmar os cabeçalhos de segurança no provedor escolhido. O GitHub Pages não aplica `public/_headers`; a política de conteúdo inserida no HTML continua valendo.
 4. Backup automático da hospedagem e de futuras bases de contato.
 5. Revisão jurídica da Política de Privacidade.
 6. E-mail do encarregado, CNPJ, razão social e endereço, se forem publicar esses dados.

@@ -1,5 +1,6 @@
 ---
 import { contactServiceOptions } from '../data/services';
+import { url } from '../lib/paths';
 import { CONTACT_METHODS, TIME_WINDOWS } from '../lib/contact-validation';
 import { messages, whatsappLink } from '../lib/whatsapp';
 
@@ -93,7 +94,7 @@ const wa = whatsappLink(messages.contact);
       </label>
     </div>
     <p id="erro-consentimento" class="field-error" hidden></p>
-    <p class="fine">Sem essa autorização, o formulário não continua. Leia a <a href="/politica-de-privacidade/">Política de Privacidade</a>.</p>
+    <p class="fine">Sem essa autorização, o formulário não continua. Leia a <a href={url('/politica-de-privacidade')}>Política de Privacidade</a>.</p>
   </div>
 
   <button class="btn btn-primary" type="submit">Enviar mensagem</button>

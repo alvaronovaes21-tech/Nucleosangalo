@@ -1,6 +1,7 @@
 ---
 import { footerNavigation } from '../data/navigation';
 import { site } from '../data/site';
+import { url } from '../lib/paths';
 import { isEmail, isHttpsUrl } from '../lib/safe-url';
 import { messages, whatsappLink } from '../lib/whatsapp';
 import Logo from './Logo.astro';
@@ -14,7 +15,7 @@ const instagram = isHttpsUrl(site.instagram) ? site.instagram : null;
 <footer class="site-footer">
   <div class="container footer-grid">
     <div>
-      <a class="brand" href="/">
+      <a class="brand" href={url('/')}>
         <Logo />
       </a>
       <p>{site.presentation}</p>
@@ -25,7 +26,7 @@ const instagram = isHttpsUrl(site.instagram) ? site.instagram : null;
         {
           footerNavigation.map((item) => (
             <li>
-              <a href={item.href}>{item.label}</a>
+              <a href={url(item.href)}>{item.label}</a>
             </li>
           ))
         }
@@ -79,11 +80,11 @@ const instagram = isHttpsUrl(site.instagram) ? site.instagram : null;
           )
         }
       </p>
-      <p><a href="/politica-de-privacidade/">Política de Privacidade</a></p>
+      <p><a href={url('/politica-de-privacidade')}>Política de Privacidade</a></p>
     </div>
   </div>
   <div class="container legal">
     <p>© {year} {site.name}. Todos os direitos reservados.</p>
-    <a href="/politica-de-privacidade/">Política de Privacidade</a>
+    <a href={url('/politica-de-privacidade')}>Política de Privacidade</a>
   </div>
 </footer>

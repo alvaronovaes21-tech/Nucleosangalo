@@ -1,6 +1,6 @@
 ---
 import { navigation } from '../data/navigation';
-import { isActive } from '../lib/paths';
+import { isActive, url } from '../lib/paths';
 import { messages, whatsappLink } from '../lib/whatsapp';
 import Logo from './Logo.astro';
 
@@ -10,7 +10,7 @@ const wa = whatsappLink(messages.header);
 
 <header class="site-header">
   <div class="container header-bar">
-    <a class="brand" href="/">
+    <a class="brand" href={url('/')}>
       <Logo />
     </a>
     <div class="header-tools">
@@ -33,7 +33,7 @@ const wa = whatsappLink(messages.header);
         {
           navigation.map((item) => (
             <li>
-              <a href={item.href} aria-current={isActive(current, item.href) ? 'page' : undefined}>
+              <a href={url(item.href)} aria-current={isActive(current, item.href) ? 'page' : undefined}>
                 {item.label}
               </a>
             </li>
@@ -48,7 +48,7 @@ const wa = whatsappLink(messages.header);
         {
           navigation.map((item) => (
             <li>
-              <a href={item.href}>{item.label}</a>
+              <a href={url(item.href)}>{item.label}</a>
             </li>
           ))
         }

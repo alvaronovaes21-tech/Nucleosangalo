@@ -5,7 +5,7 @@ import '@fontsource-variable/manrope/wght.css';
 import '../styles/global.css';
 import { site } from '../data/site';
 import { jsonLd } from '../lib/format';
-import { normalizePath } from '../lib/paths';
+import { asset, normalizePath, url } from '../lib/paths';
 import { isHttpsUrl } from '../lib/safe-url';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
@@ -18,10 +18,12 @@ interface Props {
 
 const { title, description, noindex = false } = Astro.props;
 const documentTitle = title === site.name ? title : `${title} | ${site.name}`;
-const origin = Astro.site ?? new URL('http://localhost:4321');
-const canonicalPath = normalizePath(Astro.url.pathname);
-const canonical = new URL(canonicalPath, origin).href;
-const image = new URL('/og.png', origin).href;
+const origin = Astro.site ?? new URL('https://alvaronovaes21-tech.github.io');
+const canonical = new URL(asset(normalizePath(Astro.url.pathname)), origin).href;
+const image = new URL(asset('/og.png'), origin).href;
+const home = new URL(url('/'), origin).href;
+const organizationId = new URL('#organizacao', home).href;
+const websiteId = new URL('#site', home).href;
 const sameAs = isHttpsUrl(site.instagram) ? [site.instagram] : [];
 
 const graph = {
@@ -29,9 +31,9 @@ const graph = {
   '@graph': [
     {
       '@type': 'Organization',
-      '@id': new URL('/#organizacao', origin).href,
+      '@id': organizationId,
       name: site.name,
-      url: new URL('/', origin).href,
+      url: home,
       description: site.description,
       knowsLanguage: 'pt-BR',
       knowsAbout: [
@@ -54,11 +56,11 @@ const graph = {
     },
     {
       '@type': 'WebSite',
-      '@id': new URL('/#site', origin).href,
+      '@id': websiteId,
       name: site.name,
-      url: new URL('/', origin).href,
+      url: home,
       inLanguage: 'pt-BR',
-      publisher: { '@id': new URL('/#organizacao', origin).href },
+      publisher: { '@id': organizationId },
     },
     {
       '@type': 'WebPage',
@@ -66,7 +68,7 @@ const graph = {
       description,
       url: canonical,
       inLanguage: 'pt-BR',
-      isPartOf: { '@id': new URL('/#site', origin).href },
+      isPartOf: { '@id': websiteId },
     },
   ],
 };
@@ -98,7 +100,7 @@ const graph = {
     <meta name="twitter:title" content={documentTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={image} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={asset('/favicon.svg')} type="image/svg+xml" />
     <link rel="alternate" hreflang="pt-BR" href={canonical} />
     <meta name="format-detection" content="telephone=no" />
     <slot name="head" />
