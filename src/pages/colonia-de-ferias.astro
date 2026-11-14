@@ -1,0 +1,128 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Gallery from '../components/Gallery.astro';
+import PageHero from '../components/PageHero.astro';
+import { colonia, coloniaIntro } from '../data/colonia';
+import { isHttpsUrl } from '../lib/safe-url';
+import { messages, whatsappLink } from '../lib/whatsapp';
+
+const registration = isHttpsUrl(colonia.inscricaoUrl) ? colonia.inscricaoUrl : null;
+const wa = whatsappLink(messages.colonia);
+const facts = [
+  { label: 'Tema da edição', value: colonia.tema },
+  { label: 'Datas', value: colonia.datas },
+  { label: 'Horários', value: colonia.horarios },
+  { label: 'Faixa etária', value: colonia.faixaEtaria },
+  { label: 'Modalidades de inscrição', value: colonia.modalidades },
+  { label: 'Investimento', value: colonia.investimento },
+  { label: 'Disponibilidade de vagas', value: colonia.vagas },
+];
+const activityGroups = [
+  { title: 'Programação', items: colonia.programacao },
+  { title: 'Atividades recreativas', items: colonia.recreativas },
+  { title: 'Atividades educativas', items: colonia.educativas },
+  { title: 'Atividades artísticas', items: colonia.artisticas },
+];
+---
+
+<BaseLayout
+  title="Colônia de férias"
+  description="Colônia de férias do Núcleo San’Galo: página sazonal para tema, datas, programação e inscrições de cada edição."
+>
+  <PageHero
+    eyebrow="Temporada"
+    title="Colônia de férias"
+    lede="Uma página feita para mudar a cada edição. Datas, horários, vagas e valores só aparecem quando a equipe os confirma."
+  >
+    <Breadcrumbs slot="crumbs" items={[{ label: 'Início', href: '/' }, { label: 'Colônia de férias', href: '/colonia-de-ferias/' }]} />
+  </PageHero>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>Apresentação</h2>
+      {coloniaIntro.map((paragraph) => <p>{paragraph}</p>)}
+      {
+        colonia.apresentacao ? (
+          <p>{colonia.apresentacao}</p>
+        ) : (
+          <p class="pending">A apresentação específica da próxima edição será publicada pelo Núcleo.</p>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="section section-alt" aria-labelledby="edicao">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Edição atual</p>
+        <h2 id="edicao">{colonia.tema ?? 'Edição a anunciar'}</h2>
+      </div>
+      <dl class="fact-list">
+        {
+          facts.map((fact) => (
+            <div>
+              <dt>{fact.label}</dt>
+              <dd>{fact.value ?? <span class="pending">A anunciar</span>}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <div class="card-grid section-action">
+        {
+          activityGroups.map((group) => (
+            <article class="card">
+              <h3>{group.title}</h3>
+              {group.items.length > 0 ? (
+                <ul class="plain-list">
+                  {group.items.map((item) => <li>{item}</li>)}
+                </ul>
+              ) : (
+                <p class="pending">A programação desta edição será publicada pelo Núcleo.</p>
+              )}
+            </article>
+          ))
+        }
+      </div>
+      <p class="section-action">
+        {
+          registration ? (
+            <a class="btn btn-copper" href={registration} target="_blank" rel="noopener noreferrer">
+              Inscrever-se<span class="sr-only"> (abre em nova aba)</span>
+            </a>
+          ) : (
+            <a class="btn btn-copper" href={wa} target="_blank" rel="noopener noreferrer">
+              Consultar inscrição pelo WhatsApp<span class="sr-only"> (abre em nova aba)</span>
+            </a>
+          )
+        }
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="anteriores">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="anteriores">Edições anteriores</h2>
+        <p class="lede">A galeria recebe apenas fotografias reais de edições já realizadas pelo Núcleo.</p>
+      </div>
+      {
+        colonia.edicoesAnteriores.length > 0 ? (
+          <Gallery
+            items={colonia.edicoesAnteriores.map((item, index) => ({
+              id: `edicao-${index}`,
+              title: item.title,
+              image: item.image,
+              alt: item.alt,
+            }))}
+          />
+        ) : (
+          <div class="reserved">
+            <p><strong>Nenhuma edição anterior publicada.</strong></p>
+            <p>Quando houver fotografias autorizadas, elas aparecerão aqui.</p>
+          </div>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Gallery from '../components/Gallery.astro';
+import PageHero from '../components/PageHero.astro';
+import { spaces } from '../data/estrutura';
+---
+
+<BaseLayout
+  title="Estrutura"
+  description="Galeria dos ambientes do Núcleo San’Galo de Desenvolvimento. As fotografias reais serão publicadas pela equipe."
+>
+  <PageHero
+    eyebrow="Espaço"
+    title="Estrutura"
+    lede="Recepção, salas, consultórios e ambientes de aprendizagem. Nenhuma imagem de outro lugar ocupa o lugar do Núcleo."
+  >
+    <Breadcrumbs slot="crumbs" items={[{ label: 'Início', href: '/' }, { label: 'Estrutura', href: '/estrutura/' }]} />
+  </PageHero>
+
+  <section class="section">
+    <div class="container">
+      <p class="notice">Fotografias a inserir. Toque ou clique em uma imagem real, quando ela for publicada, para ampliá-la.</p>
+      <div class="section-action">
+        <Gallery items={spaces} ratio="square" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

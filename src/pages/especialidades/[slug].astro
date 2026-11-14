@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import PageHero from '../../components/PageHero.astro';
+import { serviceDisclaimer } from '../../data/institucional';
+import { categories, getServicePage, relatedServices, serviceHref, servicePages } from '../../data/services';
+import { jsonLd } from '../../lib/format';
+import { url } from '../../lib/paths';
+import { messages } from '../../lib/whatsapp';
+import { whatsappLink } from '../../lib/whatsapp';
+
+export function getStaticPaths() {
+  return servicePages.map((service) => ({ params: { slug: service.slug } }));
+}
+
+const service = getServicePage(Astro.params.slug);
+if (!service) throw new Error('Serviço não encontrado.');
+
+const category = categories.find((item) => item.id === service.category);
+const related = relatedServices(service.slug);
+const origin = Astro.site ?? new URL('http://localhost:4321');
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: service.title,
+  description: service.summary,
+  url: new URL(serviceHref(service), origin).href,
+  provider: {
+    '@type': 'Organization',
+    name: 'Núcleo San’Galo de Desenvolvimento',
+    url: new URL('/', origin).href,
+  },
+};
+---
+
+<BaseLayout title={service.title} description={service.summary}>
+  <script slot="head" type="application/ld+json" set:html={jsonLd(schema)} />
+  <PageHero eyebrow={category?.title} title={service.title} lede={service.summary}>
+    <Breadcrumbs
+      slot="crumbs"
+      items={[
+        { label: 'Início', href: '/' },
+        { label: 'Especialidades', href: '/especialidades/' },
+        { label: service.title, href: serviceHref(service) },
+      ]}
+    />
+  </PageHero>
+
+  <article class="section">
+    <div class="container prose">
+      <h2>Descrição</h2>
+      {service.description.map((paragraph) => <p>{paragraph}</p>)}
+
+      <h2>Objetivos</h2>
+      <ul>
+        {service.objectives.map((item) => <li>{item}</li>)}
+      </ul>
+
+      <h2>Público atendido</h2>
+      <p>{service.audience}</p>
+
+      <h2>Como funciona</h2>
+      <ol>
+        {service.howItWorks.map((item) => <li>{item}</li>)}
+      </ol>
+
+      <div class="notice">
+        <p>{serviceDisclaimer}</p>
+      </div>
+
+      <h2>Como solicitar informações</h2>
+      <p>O agendamento e as condições do serviço são tratados diretamente com a equipe. Não envie dados de saúde por este site.</p>
+      <div class="cluster">
+        <a class="btn btn-whatsapp" href={whatsappLink(messages.service(service.title))} target="_blank" rel="noopener noreferrer">
+          Falar sobre este serviço<span class="sr-only"> (abre em nova aba)</span>
+        </a>
+        <a class="btn btn-ghost" href={url('/contato')}>Ir para o contato</a>
+      </div>
+
+      {
+        related.length > 0 && (
+          <>
+            <h2>Outros serviços desta frente</h2>
+            <div class="card-grid">
+              {related.map((item) => (
+                <a class="card" href={serviceHref(item)}>
+                  <h3>{item.title}</h3>
+                  <p>{item.summary}</p>
+                  <span class="card-more">Saiba mais</span>
+                </a>
+              ))}
+            </div>
+          </>
+        )
+      }
+    </div>
+  </article>
+</BaseLayout>

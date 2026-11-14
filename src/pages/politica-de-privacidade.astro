@@ -1,0 +1,133 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout
+  title="Política de Privacidade"
+  description="Como o site do Núcleo San’Galo trata dados pessoais, em conformidade com a LGPD e com o funcionamento atual das páginas."
+>
+  <PageHero
+    eyebrow="Privacidade"
+    title="Política de Privacidade"
+    lede="Versão de 13 de novembro de 2026, descrevendo o que este site faz hoje. O texto deve ser revisto pelo Núcleo antes da publicação definitiva."
+  >
+    <Breadcrumbs
+      slot="crumbs"
+      items={[
+        { label: 'Início', href: '/' },
+        { label: 'Política de Privacidade', href: '/politica-de-privacidade/' },
+      ]}
+    />
+  </PageHero>
+
+  <article class="section">
+    <div class="container prose">
+      <h2>1. Quem é responsável</h2>
+      <p>
+        O controlador dos dados tratados no contexto deste site é o {site.name}. Razão social, CNPJ, endereço completo e o contato do encarregado ainda serão incluídos quando o Núcleo os informar.
+      </p>
+
+      <h2>2. O que esta política cobre</h2>
+      <p>
+        Esta política vale para as páginas institucionais do Núcleo. Ela explica quais dados podem ser tratados, com qual finalidade e quais direitos a pessoa titular possui, nos termos da Lei nº 13.709/2018 (Lei Geral de Proteção de Dados Pessoais).
+      </p>
+
+      <h2>3. Dados tratados hoje</h2>
+      <p>Neste momento, o site não possui cadastro, área logada nem formulário que grave informações em servidor.</p>
+      <ul>
+        <li>Não há banco de dados de contatos ligado a estas páginas.</li>
+        <li>O formulário de contato não transmite nem armazena o que é digitado. Os dados permanecem apenas no navegador de quem preenche e somem ao sair da página.</li>
+        <li>O site não grava dados pessoais em localStorage ou sessionStorage.</li>
+        <li>Não usamos cookies de rastreamento nem ferramenta de análise de audiência.</li>
+      </ul>
+      <p>
+        Se a pessoa escolhe o WhatsApp, a mensagem passa a ser tratada pelo WhatsApp e pela equipe que recebe o contato. Se escolhe “Como chegar”, o Google Maps é aberto. Esses serviços têm políticas próprias.
+      </p>
+
+      <h2>4. Dados que não devem ser enviados</h2>
+      <p>
+        O formulário público não pede e não deve receber diagnóstico, laudo, histórico clínico, informação de saúde ou dado de criança além do necessário para um adulto ou responsável pedir retorno. Dados sensíveis, nos termos do art. 11 da LGPD, não são solicitados neste site.
+      </p>
+
+      <h2>5. Formulário de pré-atendimento</h2>
+      <p>Quando o envio for ativado, os campos previstos são apenas:</p>
+      <ul>
+        <li>nome completo;</li>
+        <li>telefone ou WhatsApp;</li>
+        <li>serviço de interesse;</li>
+        <li>melhor forma de contato;</li>
+        <li>melhor horário para retorno;</li>
+        <li>mensagem breve e opcional, sem conteúdo de saúde.</li>
+      </ul>
+      <p>
+        A finalidade será exclusivamente retornar o contato. A base legal prevista é o pedido da própria pessoa para procedimentos preliminares, nos termos do art. 7º, V, da LGPD, além do consentimento específico coletado no formulário, art. 7º, I. O formulário não será publicado em produção enquanto não houver backend com validação, controle de acesso e canal seguro.
+      </p>
+
+      <h2>6. WhatsApp</h2>
+      <p>
+        O canal oficial informado é <a href={site.whatsappUrl} target="_blank" rel="noopener noreferrer">{site.whatsappLabel}<span class="sr-only"> (abre em nova aba)</span></a>.
+        Ao continuar a conversa, a pessoa utiliza a plataforma WhatsApp. O tratamento feito por essa plataforma, inclusive eventual transferência internacional, segue a política do WhatsApp: <a href="https://www.whatsapp.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">política de privacidade do WhatsApp<span class="sr-only"> (abre em nova aba)</span></a>.
+        As mensagens recebidas pela equipe do Núcleo devem ser usadas para responder ao contato e não para outra finalidade.
+      </p>
+
+      <h2>7. Localização</h2>
+      <p>
+        O botão “Como chegar” abre o Google Maps no endereço indicado pelo Núcleo: <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer">ver localização<span class="sr-only"> (abre em nova aba)</span></a>.
+        O site não incorpora o mapa, para não carregar recursos do Google antes desse clique. O uso do mapa segue a <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">política do Google<span class="sr-only"> (abre em nova aba)</span></a>.
+        O endereço por extenso ainda não está publicado.
+      </p>
+
+      <h2>8. Hospedagem e registros técnicos</h2>
+      <p>
+        Quando o site estiver no ar, o provedor de hospedagem poderá registrar dados técnicos de acesso, como endereço IP, data e página visitada, para segurança e operação. O Núcleo deverá escolher um provedor com HTTPS, controle de acesso e rotina de backup, e limitar esses registros ao necessário.
+      </p>
+
+      <h2>9. Compartilhamento</h2>
+      <p>
+        O Núcleo não vende dados pessoais e não usa esta página para lista de marketing. O compartilhamento ocorre apenas se for indispensável para operar o canal escolhido pela pessoa (WhatsApp ou Google Maps), para cumprir obrigação legal, ou com operador contratado para hospedar o site, sob instruções do Núcleo.
+      </p>
+
+      <h2>10. Retenção e exclusão</h2>
+      <p>
+        Hoje o site não retém contatos. Quando o formulário passar a funcionar, os dados deverão ser guardados somente pelo tempo necessário para responder e organizar o atendimento inicial, com prazo máximo definido pelo Núcleo, e depois excluídos. A sugestão interna, até essa definição, é não ultrapassar 12 meses sem necessidade concreta ou dever legal.
+      </p>
+
+      <h2>11. Segurança</h2>
+      <p>
+        As páginas usam conteúdo estático, validação dos campos, sanitização prevista para o futuro recebimento e política de segurança de conteúdo. Não há chaves, senhas ou credenciais no código público. Medidas de servidor — HTTPS obrigatório, limite de tentativas, proteção contra CSRF e controle de quem acessa os contatos — fazem parte da etapa de backend e precisam estar ativas antes de qualquer envio real.
+      </p>
+
+      <h2>12. Crianças e adolescentes</h2>
+      <p>
+        O site é institucional. O contato deve ser feito por pessoa adulta ou responsável. Não coletamos intencionalmente dados de crianças pelo formulário. Informações sobre o desenvolvimento de uma criança devem ser tratadas diretamente com a profissional, no canal indicado pela equipe, e não neste formulário público.
+      </p>
+
+      <h2>13. Direitos da pessoa titular</h2>
+      <p>A LGPD assegura, entre outros, os direitos de:</p>
+      <ul>
+        <li>confirmação da existência de tratamento e acesso aos dados;</li>
+        <li>correção de dados incompletos, inexatos ou desatualizados;</li>
+        <li>anonimização, bloqueio ou eliminação de dados desnecessários ou tratados em desconformidade;</li>
+        <li>informação sobre compartilhamentos;</li>
+        <li>eliminação dos dados tratados com consentimento, quando aplicável;</li>
+        <li>informação sobre a possibilidade de não consentir e sobre as consequências;</li>
+        <li>revogação do consentimento;</li>
+        <li>oposição a tratamento feito com base em outra hipótese legal, quando couber.</li>
+      </ul>
+
+      <h2>14. Como solicitar</h2>
+      <p>
+        O encarregado pelo tratamento de dados ainda não foi designado publicamente, e o e-mail institucional ainda não está nesta página. Até que esse canal próprio seja publicado, pedidos relacionados à privacidade podem ser enviados pelo WhatsApp oficial, com o assunto identificado como “Privacidade”.
+        Esse caminho é temporário: o Núcleo deve publicar um e-mail específico para esses pedidos, separado do atendimento clínico.
+      </p>
+
+      <h2>15. Atualizações</h2>
+      <p>
+        Esta política será atualizada quando o formulário passar a enviar dados, quando o endereço, o e-mail ou o encarregado forem definidos, ou quando a forma de hospedagem mudar. A data no topo da página acompanha a versão vigente.
+      </p>
+    </div>
+  </article>
+</BaseLayout>

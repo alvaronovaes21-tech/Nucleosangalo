@@ -1,0 +1,78 @@
+---
+import MediaSlot from './MediaSlot.astro';
+import { publishedImage } from '../lib/safe-url';
+
+interface Item {
+  id: string;
+  title: string;
+  image: string | null;
+  alt: string | null;
+}
+
+interface Props {
+  items: Item[];
+  ratio?: 'landscape' | 'square';
+  emptyLabel?: string;
+}
+
+const { items, ratio = 'landscape', emptyLabel = 'Fotografia a inserir' } = Astro.props;
+const photos = items.map((item) => ({ ...item, photo: publishedImage(item.image, item.alt) }));
+---
+
+<div data-gallery-root>
+  <div class="gallery">
+    {
+      photos.map((item) => (
+        <figure>
+          {item.photo ? (
+            <button class="zoom" type="button" data-zoom={item.photo.src} data-alt={item.photo.alt}>
+              <img src={item.photo.src} alt={item.photo.alt} width="1200" height="900" loading="lazy" decoding="async" />
+            </button>
+          ) : (
+            <MediaSlot label={emptyLabel} ratio={ratio} />
+          )}
+          <figcaption>{item.title}</figcaption>
+        </figure>
+      ))
+    }
+  </div>
+  <dialog class="lightbox">
+    <button class="btn btn-ghost" type="button" data-close>Fechar</button>
+    <img alt="" />
+    <p class="lightbox-caption"></p>
+  </dialog>
+</div>
+
+<script>
+  const rootKey = 'lightboxBound';
+  if (document.documentElement.dataset[rootKey] !== 'true') {
+    document.documentElement.dataset[rootKey] = 'true';
+
+    const safeSrc = (value: string | null) => {
+      if (!value || !value.startsWith('/') || value.startsWith('//') || value.includes('..')) return null;
+      return /^\/[A-Za-z0-9/_\-.]+$/.test(value) ? value : null;
+    };
+
+    document.addEventListener('click', (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const opener = target.closest<HTMLButtonElement>('[data-zoom]');
+      const dialog = opener?.closest('[data-gallery-root]')?.querySelector('dialog');
+      if (opener && dialog instanceof HTMLDialogElement) {
+        const src = safeSrc(opener.getAttribute('data-zoom'));
+        const alt = opener.getAttribute('data-alt') ?? '';
+        const image = dialog.querySelector('img');
+        const caption = dialog.querySelector('.lightbox-caption');
+        if (!src || !image || !caption) return;
+        image.src = src;
+        image.alt = alt;
+        caption.textContent = alt;
+        dialog.showModal();
+        return;
+      }
+      const closer = target.closest('[data-close]');
+      const parentDialog = closer?.closest('dialog');
+      if (parentDialog instanceof HTMLDialogElement) parentDialog.close();
+    });
+  }
+</script>

@@ -1,0 +1,189 @@
+---
+import { contactServiceOptions } from '../data/services';
+import { CONTACT_METHODS, TIME_WINDOWS } from '../lib/contact-validation';
+import { messages, whatsappLink } from '../lib/whatsapp';
+
+const options = contactServiceOptions();
+const groups = [...new Set(options.map((item) => item.category))];
+const allowlist = options.map((item) => item.value);
+const wa = whatsappLink(messages.contact);
+---
+
+<form id="form-contato" method="dialog" novalidate data-allowlist={JSON.stringify(allowlist)} aria-describedby="form-finalidade">
+  <div class="notice" id="form-finalidade">
+    <p>
+      <strong>Finalidade da coleta:</strong> pedir que a equipe retorne um contato sobre serviços, atividades ou agendamento.
+      São solicitados apenas nome, telefone e preferências de retorno.
+    </p>
+    <p>
+      Não envie diagnósticos, laudos, histórico clínico ou outras informações de saúde. Este formulário ainda não transmite nem armazena dados.
+      Para falar agora, use o <a href={wa} target="_blank" rel="noopener noreferrer">WhatsApp<span class="sr-only"> (abre em nova aba)</span></a>.
+    </p>
+  </div>
+
+  <div id="form-erros" class="form-alert" role="alert" tabindex="-1" hidden></div>
+
+  <div class="field">
+    <label for="nome">Nome completo</label>
+    <input id="nome" name="nome" type="text" autocomplete="name" required maxlength="120" aria-required="true" aria-describedby="erro-nome" aria-invalid="false" />
+    <p id="erro-nome" class="field-error" hidden></p>
+  </div>
+
+  <div class="field">
+    <label for="telefone">Telefone / WhatsApp</label>
+    <input id="telefone" name="telefone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" placeholder="(DDD) 90000-0000" aria-required="true" aria-describedby="erro-telefone" aria-invalid="false" />
+    <p id="erro-telefone" class="field-error" hidden></p>
+  </div>
+
+  <div class="field">
+    <label for="servico">Serviço de interesse</label>
+    <select id="servico" name="servico" required aria-required="true" aria-describedby="erro-servico" aria-invalid="false">
+      <option value="">Selecione</option>
+      {
+        groups.map((group) => (
+          <optgroup label={group}>
+            {options
+              .filter((item) => item.category === group)
+              .map((item) => (
+                <option value={item.value}>{item.label}</option>
+              ))}
+          </optgroup>
+        ))
+      }
+    </select>
+    <p id="erro-servico" class="field-error" hidden></p>
+  </div>
+
+  <div class="field">
+    <label for="contato">Melhor forma de contato</label>
+    <select id="contato" name="contato" required aria-required="true" aria-describedby="erro-contato" aria-invalid="false">
+      <option value="">Selecione</option>
+      {CONTACT_METHODS.map((item) => <option value={item.value}>{item.label}</option>)}
+    </select>
+    <p id="erro-contato" class="field-error" hidden></p>
+  </div>
+
+  <div class="field">
+    <label for="horario">Melhor horário para retorno</label>
+    <select id="horario" name="horario" required aria-required="true" aria-describedby="erro-horario" aria-invalid="false">
+      <option value="">Selecione</option>
+      {TIME_WINDOWS.map((item) => <option value={item.value}>{item.label}</option>)}
+    </select>
+    <p id="erro-horario" class="field-error" hidden></p>
+  </div>
+
+  <div class="field">
+    <label for="mensagem">Mensagem <span class="fine">(opcional)</span></label>
+    <textarea id="mensagem" name="mensagem" maxlength="500" placeholder="Motivo breve do contato, sem informações de saúde." aria-describedby="erro-mensagem mensagem-count"></textarea>
+    <p id="mensagem-count" class="fine">0/500</p>
+    <p id="erro-mensagem" class="field-error" hidden></p>
+  </div>
+
+  <div class="hp" aria-hidden="true">
+    <label for="fax_number">Fax</label>
+    <input id="fax_number" name="fax_number" type="text" tabindex="-1" autocomplete="off" value="" />
+  </div>
+
+  <div class="field">
+    <div class="check">
+      <input id="consentimento" name="consentimento" type="checkbox" value="sim" aria-describedby="erro-consentimento" aria-invalid="false" />
+      <label for="consentimento">
+        Autorizo o uso do meu nome e do meu telefone apenas para o Núcleo retornar este contato, conforme a Política de Privacidade.
+        Estou ciente de que este formulário ainda não envia dados.
+      </label>
+    </div>
+    <p id="erro-consentimento" class="field-error" hidden></p>
+    <p class="fine">Sem essa autorização, o formulário não continua. Leia a <a href="/politica-de-privacidade/">Política de Privacidade</a>.</p>
+  </div>
+
+  <button class="btn btn-primary" type="submit">Enviar mensagem</button>
+
+  <div id="form-status" class="form-status" role="status" tabindex="-1" hidden>
+    <p id="form-status-text"></p>
+    <p><a class="btn btn-whatsapp" href={wa} target="_blank" rel="noopener noreferrer">Falar pelo WhatsApp<span class="sr-only"> (abre em nova aba)</span></a></p>
+  </div>
+</form>
+
+<script>
+  import { validateContact } from '../lib/contact-validation';
+
+  const form = document.querySelector<HTMLFormElement>('#form-contato');
+  const status = document.querySelector<HTMLElement>('#form-status');
+  const statusText = document.querySelector<HTMLElement>('#form-status-text');
+  const summary = document.querySelector<HTMLElement>('#form-erros');
+  const message = document.querySelector<HTMLTextAreaElement>('#mensagem');
+  const counter = document.querySelector<HTMLElement>('#mensagem-count');
+
+  const fields = ['nome', 'telefone', 'servico', 'contato', 'horario', 'mensagem', 'consentimento'] as const;
+
+  const showFieldError = (name: string, text: string | undefined) => {
+    const input = form?.elements.namedItem(name);
+    const error = document.querySelector<HTMLElement>(`#erro-${name}`);
+    const control = input instanceof HTMLElement ? input : null;
+    if (!error || !control) return;
+    if (text) {
+      error.textContent = text;
+      error.hidden = false;
+      control.setAttribute('aria-invalid', 'true');
+    } else {
+      error.textContent = '';
+      error.hidden = true;
+      control.setAttribute('aria-invalid', 'false');
+    }
+  };
+
+  message?.addEventListener('input', () => {
+    if (counter) counter.textContent = `${message.value.length}/500`;
+  });
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!(form instanceof HTMLFormElement) || !status || !statusText || !summary) return;
+
+    try {
+      const data = new FormData(form);
+      const parsed = JSON.parse(form.dataset.allowlist || '[]');
+      const allowed = Array.isArray(parsed) ? parsed.filter((item) => typeof item === 'string') : [];
+      const result = validateContact(
+        {
+          nome: String(data.get('nome') ?? ''),
+          telefone: String(data.get('telefone') ?? ''),
+          servico: String(data.get('servico') ?? ''),
+          contato: String(data.get('contato') ?? ''),
+          horario: String(data.get('horario') ?? ''),
+          mensagem: String(data.get('mensagem') ?? ''),
+          consentimento: data.get('consentimento') === 'sim',
+          honeypot: String(data.get('fax_number') ?? ''),
+        },
+        allowed,
+      );
+
+      for (const field of fields) showFieldError(field, undefined);
+      summary.hidden = true;
+      status.hidden = true;
+
+      if (!result.ok) {
+        const entries = Object.entries(result.errors);
+        for (const [field, text] of entries) {
+          if (field !== 'form') showFieldError(field, text);
+        }
+        summary.textContent = result.errors.form ?? 'Revise os campos indicados. Nada foi enviado.';
+        summary.hidden = false;
+        const first = entries.find(([field]) => field !== 'form')?.[0];
+        const target = first ? form.elements.namedItem(first) : summary;
+        if (target instanceof HTMLElement) target.focus();
+        else summary.focus();
+        return;
+      }
+
+      statusText.textContent =
+        'Nada foi enviado. O recebimento deste formulário ainda não está ativo: nenhuma informação foi transmitida ou armazenada. Para falar com o Núcleo agora, use o WhatsApp.';
+      status.hidden = false;
+      status.focus();
+    } catch {
+      summary.textContent = 'Não foi possível validar o formulário. Nada foi enviado.';
+      summary.hidden = false;
+      summary.focus();
+    }
+  });
+</script>

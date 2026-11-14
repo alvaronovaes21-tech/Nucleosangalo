@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ContactForm from '../components/ContactForm.astro';
+import FaqList from '../components/FaqList.astro';
+import PageHero from '../components/PageHero.astro';
+import { faqs } from '../data/faq';
+import { site } from '../data/site';
+import { jsonLd } from '../lib/format';
+import { isEmail, isHttpsUrl } from '../lib/safe-url';
+import { messages, whatsappLink } from '../lib/whatsapp';
+
+const wa = whatsappLink(messages.contact);
+const faqData = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: { '@type': 'Answer', text: item.answer },
+  })),
+};
+const email = isEmail(site.email) ? site.email : null;
+const instagram = isHttpsUrl(site.instagram) ? site.instagram : null;
+---
+
+<BaseLayout
+  title="Contato"
+  description="Fale com o Núcleo San’Galo pelo WhatsApp oficial, veja a localização e use o formulário quando o envio seguro estiver ativo."
+>
+  <script slot="head" type="application/ld+json" set:html={jsonLd(faqData)} />
+  <PageHero
+    eyebrow="Fale conosco"
+    title="Contato"
+    lede="O WhatsApp é o canal ativo. O formulário está pronto na interface, mas ainda não envia nem guarda dados."
+  >
+    <Breadcrumbs slot="crumbs" items={[{ label: 'Início', href: '/' }, { label: 'Contato', href: '/contato/' }]} />
+  </PageHero>
+
+  <section class="section">
+    <div class="container form-layout">
+      <div class="stack">
+        <article class="map-panel">
+          <h2>WhatsApp</h2>
+          <p>Canal oficial informado pelo Núcleo.</p>
+          <p class="fine">{site.whatsappLabel}</p>
+          <a class="btn btn-whatsapp" href={wa} target="_blank" rel="noopener noreferrer">
+            Falar pelo WhatsApp<span class="sr-only"> (abre em nova aba)</span>
+          </a>
+        </article>
+        <article class="map-panel">
+          <h2>Localização</h2>
+          <p>{site.address ?? 'O endereço completo será publicado quando o Núcleo o informar.'}</p>
+          <p>O mapa incorporado também depende desse endereço. Até lá, a localização oficial abre no Google Maps.</p>
+          <a class="btn btn-primary" href={site.mapsUrl} target="_blank" rel="noopener noreferrer">
+            Como chegar<span class="sr-only"> (abre em nova aba)</span>
+          </a>
+        </article>
+        <article class="map-panel">
+          <h2>Outros canais</h2>
+          <p>
+            E-mail: {email ? <a href={`mailto:${email}`}>{email}</a> : <span class="pending">A incluir</span>}
+          </p>
+          <p>
+            Instagram:{' '}
+            {
+              instagram ? (
+                <a href={instagram} target="_blank" rel="noopener noreferrer">
+                  Abrir perfil<span class="sr-only"> (abre em nova aba)</span>
+                </a>
+              ) : (
+                <span class="pending">A incluir</span>
+              )
+            }
+          </p>
+        </article>
+      </div>
+      <div>
+        <h2>Formulário de contato</h2>
+        <ContactForm />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-paper" aria-labelledby="faq">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Dúvidas</p>
+        <h2 id="faq">Perguntas frequentes</h2>
+      </div>
+      <FaqList />
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { url } from '../lib/paths';
+---
+
+<BaseLayout title="Página não encontrada" description="A página solicitada não existe no site do Núcleo San’Galo de Desenvolvimento." noindex={true}>
+  <section class="section">
+    <div class="container prose">
+      <p class="eyebrow">404</p>
+      <h1>Não encontramos esta página</h1>
+      <p>O endereço pode ter mudado ou o conteúdo ainda não foi publicado.</p>
+      <div class="cluster">
+        <a class="btn btn-primary" href="/">Voltar ao início</a>
+        <a class="btn btn-ghost" href={url('/contato')}>Fale conosco</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

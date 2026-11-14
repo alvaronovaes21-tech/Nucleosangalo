@@ -1,0 +1,67 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import MediaSlot from '../../components/MediaSlot.astro';
+import PageHero from '../../components/PageHero.astro';
+import { articleCategories } from '../../data/taxonomy';
+import { formatDate } from '../../lib/format';
+import { url } from '../../lib/paths';
+import { publishedImage } from '../../lib/safe-url';
+
+const artigos = (await getCollection('artigos', ({ data }) => data.draft !== true)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+---
+
+<BaseLayout
+  title="Conteúdos e orientações"
+  description="Artigos e materiais do Núcleo San’Galo sobre desenvolvimento, aprendizagem, comportamento, parentalidade e saúde mental."
+>
+  <PageHero
+    eyebrow="Editorial"
+    title="Conteúdos e orientações"
+    lede="Um espaço para materiais informativos revisados pelas profissionais. Nada é publicado como orientação clínica sem essa revisão."
+  >
+    <Breadcrumbs slot="crumbs" items={[{ label: 'Início', href: '/' }, { label: 'Conteúdos e orientações', href: '/conteudos/' }]} />
+  </PageHero>
+
+  <section class="section">
+    <div class="container">
+      <h2>Temas previstos</h2>
+      <ul class="plain-list">
+        {articleCategories.map((category) => <li>{category}</li>)}
+      </ul>
+      {
+        artigos.length === 0 ? (
+          <div class="empty-state section-action">
+            <p><strong>Nenhum artigo publicado.</strong></p>
+            <p>Os textos entram no ar somente depois da revisão das profissionais do Núcleo. Esta página não veicula orientações clínicas provisórias.</p>
+          </div>
+        ) : (
+          <div class="card-grid section-action">
+            {artigos.map((artigo) => {
+              const cover = publishedImage(artigo.data.cover, artigo.data.coverAlt);
+              return (
+                <a class="card article-card" href={url(`/conteudos/${artigo.id}`)}>
+                  {cover ? (
+                    <img src={cover.src} alt={cover.alt} width="800" height="500" loading="lazy" decoding="async" />
+                  ) : (
+                    <MediaSlot ratio="landscape" label="Capa a inserir" />
+                  )}
+                  <p class="meta">
+                    <span>{artigo.data.category}</span>
+                    <span>{formatDate(artigo.data.pubDate)}</span>
+                  </p>
+                  <h3>{artigo.data.title}</h3>
+                  <p>{artigo.data.description}</p>
+                  <span class="card-more">Ler artigo</span>
+                </a>
+              );
+            })}
+          </div>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>

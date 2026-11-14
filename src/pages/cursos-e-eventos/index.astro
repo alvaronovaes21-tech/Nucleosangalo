@@ -1,0 +1,86 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import PageHero from '../../components/PageHero.astro';
+import { serviceHref, servicePages } from '../../data/services';
+import { url } from '../../lib/paths';
+import { messages, whatsappLink } from '../../lib/whatsapp';
+
+const slugs = ['cursos', 'palestras', 'workshops', 'mentorias', 'formacao-e-capacitacao'];
+const formatos = servicePages.filter((service) => slugs.includes(service.slug));
+const eventos = (await getCollection('eventos', ({ data }) => data.draft !== true)).sort((a, b) =>
+  a.data.title.localeCompare(b.data.title, 'pt-BR'),
+);
+---
+
+<BaseLayout
+  title="Cursos e eventos"
+  description="Cursos, palestras, workshops, mentorias e formações do Núcleo San’Galo. A agenda só lista edições confirmadas."
+>
+  <PageHero
+    eyebrow="Formação"
+    title="Cursos e eventos"
+    lede="A agenda fica vazia de propósito quando não há turma confirmada. Cada edição publicada traz público, formato, data e condições reais."
+  >
+    <Breadcrumbs slot="crumbs" items={[{ label: 'Início', href: '/' }, { label: 'Cursos e eventos', href: '/cursos-e-eventos/' }]} />
+  </PageHero>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Formatos</h2>
+        <p class="lede">A apresentação de cada formato está em uma página própria. As datas ficam nesta agenda.</p>
+      </div>
+      <div class="card-grid">
+        {
+          formatos.map((service) => (
+            <a class="card" href={serviceHref(service)}>
+              <h3>{service.title}</h3>
+              <p>{service.summary}</p>
+              <span class="card-more">Entenda o formato</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" aria-labelledby="agenda">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="agenda">Agenda</h2>
+      </div>
+      {
+        eventos.length === 0 ? (
+          <div class="empty-state">
+            <p><strong>Não há cursos ou eventos com inscrições abertas.</strong></p>
+            <p>Quando uma edição for confirmada, a ficha trará nome, descrição, público, formato, data, horário, investimento e o caminho de inscrição.</p>
+          </div>
+        ) : (
+          <div class="card-grid">
+            {eventos.map((evento) => (
+              <a class="card" href={url(`/cursos-e-eventos/${evento.id}`)}>
+                <p class="meta">
+                  <span>{evento.data.format}</span>
+                  <span>{evento.data.dateLabel ?? 'Data a confirmar'}</span>
+                </p>
+                <h3>{evento.data.title}</h3>
+                <p>{evento.data.summary}</p>
+                <span class="card-more">Ver informações</span>
+              </a>
+            ))}
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <CtaBand
+    title="Quer ser avisado sobre uma formação?"
+    text="Fale com a equipe pelo WhatsApp. Não publique nem envie dados de saúde."
+    primary={{ href: whatsappLink(messages.cursos), label: 'Falar sobre formações', external: true }}
+    secondary={{ href: url('/contato'), label: 'Página de contato' }}
+  />
+</BaseLayout>

@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import MediaSlot from '../../components/MediaSlot.astro';
+import PageHero from '../../components/PageHero.astro';
+import { categories, serviceHref, services } from '../../data/services';
+import { serviceDisclaimer } from '../../data/institucional';
+---
+
+<BaseLayout
+  title="Especialidades"
+  description="Serviços de saúde, aprendizagem, educação complementar e formação profissional do Núcleo San’Galo."
+>
+  <PageHero
+    eyebrow="Serviços"
+    title="Especialidades"
+    lede="Quatro frentes de atuação. Cada serviço tem sua página, sem condições clínicas, horários ou valores que o Núcleo ainda não definiu."
+  >
+    <Breadcrumbs slot="crumbs" items={[{ label: 'Início', href: '/' }, { label: 'Especialidades', href: '/especialidades/' }]} />
+  </PageHero>
+
+  <section class="section">
+    <div class="container">
+      <p class="notice">{serviceDisclaimer}</p>
+      {
+        categories.map((category, index) => (
+          <div class="category-block" id={category.id}>
+            <div class="category-intro">
+              <MediaSlot ratio="landscape" label="Fotografia desta frente a inserir" />
+              <div class="section-head">
+                <p class="eyebrow">{String(index + 1).padStart(2, '0')}</p>
+                <h2>{category.title}</h2>
+                <p class="lede">{category.text}</p>
+              </div>
+            </div>
+            <div class="service-index">
+              {services
+                .filter((service) => service.category === category.id)
+                .map((service) => (
+                  <a class="card" href={serviceHref(service)}>
+                    <h3>{service.title}</h3>
+                    <p>{service.summary}</p>
+                    <span class="card-more">Saiba mais</span>
+                  </a>
+                ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

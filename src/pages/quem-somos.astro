@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CtaBand from '../components/CtaBand.astro';
+import PageHero from '../components/PageHero.astro';
+import { institucional } from '../data/institucional';
+import { url } from '../lib/paths';
+import { messages, whatsappLink } from '../lib/whatsapp';
+
+const official = [
+  { title: 'Propósito', text: institucional.proposito },
+  { title: 'Missão', text: institucional.missao },
+  { title: 'Visão', text: institucional.visao },
+];
+---
+
+<BaseLayout
+  title="Quem somos"
+  description="História, propósito, missão, visão, valores e a forma de atuar do Núcleo San’Galo de Desenvolvimento."
+>
+  <PageHero
+    eyebrow="Institucional"
+    title="Quem somos"
+    lede="A apresentação do Núcleo, com espaço para a história e para os enunciados oficiais que a equipe ainda vai publicar."
+  >
+    <Breadcrumbs slot="crumbs" items={[{ label: 'Início', href: '/' }, { label: 'Quem somos', href: '/quem-somos/' }]} />
+  </PageHero>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>História</h2>
+      {
+        institucional.historia ? (
+          <p>{institucional.historia}</p>
+        ) : (
+          <div class="reserved">
+            <p><strong>Texto oficial a ser inserido pelo Núcleo.</strong></p>
+            <p>A história não foi inventada para ocupar este espaço. Ela será publicada com o relato institucional autorizado.</p>
+          </div>
+        )
+      }
+
+      <h2>Propósito, missão e visão</h2>
+      <p>Os enunciados abaixo aguardam o texto oficial. Enquanto isso, a proposta de atuação já descreve o modo de trabalho informado para este site.</p>
+      <div class="statement-list">
+        {
+          official.map((item) => (
+            <article>
+              <h3>{item.title}</h3>
+              {item.text ? <p>{item.text}</p> : <p class="pending">Texto oficial a ser inserido pelo Núcleo.</p>}
+            </article>
+          ))
+        }
+      </div>
+
+      <h2>Valores</h2>
+      {
+        institucional.valores.length > 0 ? (
+          <ul>
+            {institucional.valores.map((item) => <li>{item}</li>)}
+          </ul>
+        ) : (
+          <div class="reserved">
+            <p class="pending">Texto oficial a ser inserido pelo Núcleo.</p>
+          </div>
+        )
+      }
+
+      <h2>Proposta de atuação</h2>
+      {institucional.proposta.map((paragraph) => <p>{paragraph}</p>)}
+
+      <h2>Abordagem interdisciplinar</h2>
+      {institucional.abordagem.map((paragraph) => <p>{paragraph}</p>)}
+
+      <h2>Compromisso com o desenvolvimento humano</h2>
+      {institucional.compromisso.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+  </section>
+
+  <CtaBand
+    title="Conheça o trabalho do Núcleo"
+    text="Os serviços e o contato estão em páginas próprias."
+    primary={{ href: url('/especialidades'), label: 'Ver especialidades' }}
+    secondary={{ href: whatsappLink(messages.contact), label: 'Fale conosco', external: true }}
+  />
+</BaseLayout>

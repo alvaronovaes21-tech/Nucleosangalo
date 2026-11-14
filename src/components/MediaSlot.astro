@@ -1,0 +1,11 @@
+---
+interface Props {
+  label: string;
+  ratio?: 'portrait' | 'landscape' | 'square' | 'hero';
+}
+const { label, ratio = 'landscape' } = Astro.props;
+---
+
+<div class:list={['media-ph', ratio]}>
+  <span>{label}</span>
+</div>

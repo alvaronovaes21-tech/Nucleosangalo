@@ -1,0 +1,50 @@
+---
+interface Action {
+  href: string;
+  label: string;
+  external?: boolean;
+}
+
+interface Props {
+  title: string;
+  text: string;
+  primary: Action;
+  secondary?: Action;
+}
+
+const { title, text, primary, secondary } = Astro.props;
+---
+
+<section class="cta-wrap" aria-label="Convite para contato">
+  <div class="container">
+    <div class="cta-band">
+      <h2>{title}</h2>
+      <p>{text}</p>
+      <div class="cluster">
+        {
+          primary.external ? (
+            <a class="btn btn-copper" href={primary.href} target="_blank" rel="noopener noreferrer">
+              {primary.label}
+              <span class="sr-only"> (abre em nova aba)</span>
+            </a>
+          ) : (
+            <a class="btn btn-copper" href={primary.href}>{primary.label}</a>
+          )
+        }
+        {
+          secondary &&
+            (secondary.external ? (
+              <a class="btn btn-ghost" href={secondary.href} target="_blank" rel="noopener noreferrer">
+                {secondary.label}
+                <span class="sr-only"> (abre em nova aba)</span>
+              </a>
+            ) : (
+              <a class="btn btn-ghost" href={secondary.href}>
+                {secondary.label}
+              </a>
+            ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

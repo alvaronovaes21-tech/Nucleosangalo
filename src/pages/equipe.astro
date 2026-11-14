@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CtaBand from '../components/CtaBand.astro';
+import MediaSlot from '../components/MediaSlot.astro';
+import PageHero from '../components/PageHero.astro';
+import { team } from '../data/team';
+import { url } from '../lib/paths';
+import { publishedImage } from '../lib/safe-url';
+import { messages, whatsappLink } from '../lib/whatsapp';
+---
+
+<BaseLayout
+  title="Nossa equipe"
+  description="Tâmara San’Galo, Raquel e Dart, profissionais responsáveis pelo Núcleo San’Galo de Desenvolvimento."
+>
+  <PageHero
+    eyebrow="Pessoas"
+    title="Nossa equipe"
+    lede="Três profissionais responsáveis pelo Núcleo. São publicados apenas formação e temas de atuação já informados. O restante aguarda o material da equipe."
+  >
+    <Breadcrumbs slot="crumbs" items={[{ label: 'Início', href: '/' }, { label: 'Nossa equipe', href: '/equipe/' }]} />
+  </PageHero>
+
+  <section class="section">
+    <div class="container stack">
+      {
+        team.map((member) => {
+          const photo = publishedImage(member.photo, member.photoAlt);
+          return (
+            <article class="profile layout-2" id={member.id}>
+              <div class="profile-photo">
+                {photo ? (
+                  <img src={photo.src} alt={photo.alt} width="800" height="1000" loading="lazy" decoding="async" />
+                ) : (
+                  <MediaSlot ratio="portrait" label="Fotografia profissional a inserir" />
+                )}
+              </div>
+              <div>
+                <p class="eyebrow">{member.role}</p>
+                <h2>{member.name}</h2>
+                {member.nameNote && <p class="pending">{member.nameNote}</p>}
+                <p>{member.blurb}</p>
+                {member.bio ? <p>{member.bio}</p> : <p class="pending">Apresentação a incluir.</p>}
+
+                {member.formations.map((group) => (
+                  <div>
+                    <h3>{group.label}</h3>
+                    <ul class="plain-list">
+                      {group.items.map((item) => <li>{item}</li>)}
+                    </ul>
+                  </div>
+                ))}
+                {member.formations.length === 0 && <p class="pending">Formação acadêmica a incluir.</p>}
+
+                <dl class="fact-list">
+                  <div>
+                    <dt>Registro profissional</dt>
+                    <dd>{member.registration ?? <span class="pending">A incluir, quando aplicável</span>}</dd>
+                  </div>
+                  <div>
+                    <dt>Pós-graduações</dt>
+                    <dd>
+                      {member.formations.some((group) => group.label === 'Pós-graduações') ? (
+                        'Listadas na formação acima.'
+                      ) : (
+                        <span class="pending">A incluir</span>
+                      )}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Experiência</dt>
+                    <dd>{member.experience ?? <span class="pending">A incluir</span>}</dd>
+                  </div>
+                  <div>
+                    <dt>Abordagem de trabalho</dt>
+                    <dd>{member.approach ?? <span class="pending">A incluir</span>}</dd>
+                  </div>
+                </dl>
+
+                <h3>Áreas de atuação</h3>
+                {
+                  member.areas.length > 0 ? (
+                    <ul class="plain-list">
+                      {member.areas.map((area) => <li>{area}</li>)}
+                    </ul>
+                  ) : (
+                    <p class="pending">Áreas de atuação a incluir.</p>
+                  )
+                }
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </section>
+
+  <CtaBand
+    title="Fale com a equipe"
+    text="O contato não pede informações de saúde. A conversa inicial acontece pelo WhatsApp."
+    primary={{ href: whatsappLink(messages.contact), label: 'Falar pelo WhatsApp', external: true }}
+    secondary={{ href: url('/contato'), label: 'Página de contato' }}
+  />
+</BaseLayout>

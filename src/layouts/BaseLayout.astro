@@ -1,0 +1,115 @@
+---
+import '@fontsource/dm-serif-display/latin-400.css';
+import '@fontsource/dm-serif-display/latin-400-italic.css';
+import '@fontsource-variable/manrope/wght.css';
+import '../styles/global.css';
+import { site } from '../data/site';
+import { jsonLd } from '../lib/format';
+import { normalizePath } from '../lib/paths';
+import { isHttpsUrl } from '../lib/safe-url';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+}
+
+const { title, description, noindex = false } = Astro.props;
+const documentTitle = title === site.name ? title : `${title} | ${site.name}`;
+const origin = Astro.site ?? new URL('http://localhost:4321');
+const canonicalPath = normalizePath(Astro.url.pathname);
+const canonical = new URL(canonicalPath, origin).href;
+const image = new URL('/og.png', origin).href;
+const sameAs = isHttpsUrl(site.instagram) ? [site.instagram] : [];
+
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': new URL('/#organizacao', origin).href,
+      name: site.name,
+      url: new URL('/', origin).href,
+      description: site.description,
+      knowsLanguage: 'pt-BR',
+      knowsAbout: [
+        'Psicologia',
+        'Neuropsicologia',
+        'Psicopedagogia',
+        'Pedagogia',
+        'Orientação parental',
+        'Acompanhamento pedagógico',
+        'Supervisão clínica',
+        'Formação profissional',
+      ],
+      contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: 'customer support',
+        url: site.whatsappUrl,
+        availableLanguage: ['Portuguese'],
+      },
+      ...(sameAs.length ? { sameAs } : {}),
+    },
+    {
+      '@type': 'WebSite',
+      '@id': new URL('/#site', origin).href,
+      name: site.name,
+      url: new URL('/', origin).href,
+      inLanguage: 'pt-BR',
+      publisher: { '@id': new URL('/#organizacao', origin).href },
+    },
+    {
+      '@type': 'WebPage',
+      name: documentTitle,
+      description,
+      url: canonical,
+      inLanguage: 'pt-BR',
+      isPartOf: { '@id': new URL('/#site', origin).href },
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{documentTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
+    <meta name="theme-color" content="#174F4B" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={documentTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Imagem provisória de compartilhamento do Núcleo San’Galo de Desenvolvimento. Não é o logotipo oficial." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={documentTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" hreflang="pt-BR" href={canonical} />
+    <meta name="format-detection" content="telephone=no" />
+    <slot name="head" />
+    <script type="application/ld+json" set:html={jsonLd(graph)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+    <Header />
+    <main id="conteudo" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

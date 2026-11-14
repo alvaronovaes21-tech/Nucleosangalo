@@ -1,0 +1,25 @@
+---
+import { site } from '../data/site';
+import { isLocalImage } from '../lib/safe-url';
+
+const logoSrc = isLocalImage(site.logo) ? site.logo : null;
+const wordmark = Boolean(logoSrc && site.logoIncludesWordmark);
+---
+
+<span class="brand-lockup">
+  {
+    logoSrc ? (
+      <img class="logo-img" src={logoSrc} alt={wordmark ? site.name : ''} width="180" height="48" />
+    ) : (
+      <span class="logo-slot" aria-hidden="true"></span>
+    )
+  }
+  {
+    !wordmark && (
+      <span class="brand-text">
+        <span class="brand-name">Núcleo San’Galo</span>
+        <span class="brand-sub">de Desenvolvimento</span>
+      </span>
+    )
+  }
+</span>

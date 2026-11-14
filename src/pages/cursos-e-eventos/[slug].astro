@@ -1,0 +1,73 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import PageHero from '../../components/PageHero.astro';
+import { isHttpsUrl } from '../../lib/safe-url';
+import { url } from '../../lib/paths';
+import { messages, whatsappLink } from '../../lib/whatsapp';
+
+export async function getStaticPaths() {
+  const eventos = await getCollection('eventos', ({ data }) => data.draft !== true);
+  return eventos.map((evento) => ({ params: { slug: evento.id } }));
+}
+
+const slug = String(Astro.params.slug);
+const eventos = await getCollection('eventos', ({ data }) => data.draft !== true);
+const evento = eventos.find((item) => item.id === slug);
+if (!evento) throw new Error('Evento não publicado.');
+const { Content } = await render(evento);
+const registration = isHttpsUrl(evento.data.registrationUrl) ? evento.data.registrationUrl : null;
+const facts = [
+  { label: 'Público-alvo', value: evento.data.audience ?? null },
+  { label: 'Formato', value: evento.data.format },
+  { label: 'Data', value: evento.data.dateLabel ?? null },
+  { label: 'Horário', value: evento.data.timeLabel ?? null },
+  { label: 'Investimento', value: evento.data.investment ?? null },
+  { label: 'Informações adicionais', value: evento.data.extra ?? null },
+];
+---
+
+<BaseLayout title={evento.data.title} description={evento.data.description}>
+  <PageHero eyebrow={evento.data.format} title={evento.data.title} lede={evento.data.summary}>
+    <Breadcrumbs
+      slot="crumbs"
+      items={[
+        { label: 'Início', href: '/' },
+        { label: 'Cursos e eventos', href: '/cursos-e-eventos/' },
+        { label: evento.data.title, href: url(`/cursos-e-eventos/${evento.id}`) },
+      ]}
+    />
+  </PageHero>
+  <article class="section">
+    <div class="container">
+      <dl class="fact-list">
+        {
+          facts.map((fact) => (
+            <div>
+              <dt>{fact.label}</dt>
+              <dd>{fact.value ?? <span class="pending">A confirmar</span>}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <div class="prose section-action">
+        <h2>Descrição</h2>
+        <Content />
+      </div>
+      <p class="section-action">
+        {
+          registration ? (
+            <a class="btn btn-copper" href={registration} target="_blank" rel="noopener noreferrer">
+              Inscrever-se<span class="sr-only"> (abre em nova aba)</span>
+            </a>
+          ) : (
+            <a class="btn btn-copper" href={whatsappLink(messages.service(evento.data.title))} target="_blank" rel="noopener noreferrer">
+              Pedir informações<span class="sr-only"> (abre em nova aba)</span>
+            </a>
+          )
+        }
+      </p>
+    </div>
+  </article>
+</BaseLayout>

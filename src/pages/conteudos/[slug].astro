@@ -1,0 +1,54 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import MediaSlot from '../../components/MediaSlot.astro';
+import PageHero from '../../components/PageHero.astro';
+import { formatDate } from '../../lib/format';
+import { url } from '../../lib/paths';
+import { publishedImage } from '../../lib/safe-url';
+
+export async function getStaticPaths() {
+  const artigos = await getCollection('artigos', ({ data }) => data.draft !== true);
+  return artigos.map((artigo) => ({ params: { slug: artigo.id } }));
+}
+
+const slug = String(Astro.params.slug);
+const artigos = await getCollection('artigos', ({ data }) => data.draft !== true);
+const artigo = artigos.find((item) => item.id === slug);
+if (!artigo) throw new Error('Artigo não publicado.');
+const { Content } = await render(artigo);
+const cover = publishedImage(artigo.data.cover, artigo.data.coverAlt);
+---
+
+<BaseLayout title={artigo.data.title} description={artigo.data.description}>
+  <PageHero title={artigo.data.title} lede={artigo.data.description}>
+    <Breadcrumbs
+      slot="crumbs"
+      items={[
+        { label: 'Início', href: '/' },
+        { label: 'Conteúdos e orientações', href: '/conteudos/' },
+        { label: artigo.data.title, href: url(`/conteudos/${artigo.id}`) },
+      ]}
+    />
+  </PageHero>
+  <article class="section">
+    <div class="container prose">
+      <p class="meta">
+        <span>{artigo.data.category}</span>
+        <time datetime={artigo.data.pubDate.toISOString().slice(0, 10)}>{formatDate(artigo.data.pubDate)}</time>
+      </p>
+      {
+        cover ? (
+          <img src={cover.src} alt={cover.alt} width="1200" height="720" />
+        ) : (
+          <MediaSlot ratio="landscape" label="Capa a inserir" />
+        )
+      }
+      <Content />
+      <div class="notice">
+        <p>Material informativo do Núcleo San’Galo de Desenvolvimento. Não substitui acompanhamento profissional.</p>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

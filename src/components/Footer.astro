@@ -1,0 +1,89 @@
+---
+import { footerNavigation } from '../data/navigation';
+import { site } from '../data/site';
+import { isEmail, isHttpsUrl } from '../lib/safe-url';
+import { messages, whatsappLink } from '../lib/whatsapp';
+import Logo from './Logo.astro';
+
+const year = new Date().getFullYear();
+const wa = whatsappLink(messages.header);
+const email = isEmail(site.email) ? site.email : null;
+const instagram = isHttpsUrl(site.instagram) ? site.instagram : null;
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand" href="/">
+        <Logo />
+      </a>
+      <p>{site.presentation}</p>
+    </div>
+    <nav aria-label="Links rápidos">
+      <h2 class="footer-title">Páginas</h2>
+      <ul>
+        {
+          footerNavigation.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <div>
+      <h2 class="footer-title">Contato</h2>
+      <p>
+        <a href={wa} target="_blank" rel="noopener noreferrer">
+          WhatsApp<span class="sr-only"> (abre em nova aba)</span>
+        </a>
+      </p>
+      <p class="fine">{site.whatsappLabel}</p>
+      <p>
+        <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer">
+          Como chegar<span class="sr-only"> (abre em nova aba)</span>
+        </a>
+      </p>
+      <p>
+        {
+          site.address ? (
+            site.address
+          ) : (
+            <>
+              Endereço: <span class="pending">A incluir</span>
+            </>
+          )
+        }
+      </p>
+      <p>
+        {
+          email ? (
+            <a href={`mailto:${email}`}>{email}</a>
+          ) : (
+            <>
+              E-mail: <span class="pending">A incluir</span>
+            </>
+          )
+        }
+      </p>
+      <p>
+        {
+          instagram ? (
+            <a href={instagram} target="_blank" rel="noopener noreferrer">
+              Instagram<span class="sr-only"> (abre em nova aba)</span>
+            </a>
+          ) : (
+            <>
+              Instagram: <span class="pending">A incluir</span>
+            </>
+          )
+        }
+      </p>
+      <p><a href="/politica-de-privacidade/">Política de Privacidade</a></p>
+    </div>
+  </div>
+  <div class="container legal">
+    <p>© {year} {site.name}. Todos os direitos reservados.</p>
+    <a href="/politica-de-privacidade/">Política de Privacidade</a>
+  </div>
+</footer>

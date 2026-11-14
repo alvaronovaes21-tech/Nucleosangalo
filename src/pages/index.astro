@@ -1,0 +1,322 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MediaSlot from '../components/MediaSlot.astro';
+import { categories } from '../data/services';
+import { site } from '../data/site';
+import { spaces } from '../data/estrutura';
+import { team } from '../data/team';
+import { testimonials } from '../data/testimonials';
+import { institucional } from '../data/institucional';
+import { articleCategories } from '../data/taxonomy';
+import { formatDate } from '../lib/format';
+import { url } from '../lib/paths';
+import { publishedImage } from '../lib/safe-url';
+import { messages, whatsappLink } from '../lib/whatsapp';
+
+const hero = publishedImage(site.heroImage, site.heroImageAlt);
+const publishedTestimonials = testimonials.filter((item) => item.authorized);
+const artigos = (await getCollection('artigos', ({ data }) => data.draft !== true))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+const reservedTopics = articleCategories.slice(0, 3);
+const [featuredSpace, ...otherSpaces] = spaces;
+
+const principles = [
+  {
+    title: 'Olhar individualizado',
+    text: 'Cada pessoa chega com uma história própria. O percurso parte dessa escuta, e não de um modelo único.',
+  },
+  {
+    title: 'Fundamentação técnica',
+    text: 'Psicologia, neuropsicologia, psicopedagogia e pedagogia sustentam o trabalho com rigor e responsabilidade.',
+  },
+  {
+    title: 'Desenvolvimento de potencialidades',
+    text: 'O cuidado procura compreender o que já existe e abrir caminho para o que pode se desenvolver.',
+  },
+  {
+    title: 'Parceria com as famílias',
+    text: 'Quem cuida participa do acompanhamento. O diálogo com a família faz parte do trabalho.',
+  },
+  {
+    title: 'Trabalho interdisciplinar',
+    text: 'Saúde, aprendizagem, educação e formação conversam quando a demanda pede mais de um olhar.',
+  },
+];
+---
+
+<BaseLayout title={site.name} description="Cuidado, ciência e desenvolvimento em saúde, aprendizagem e educação. Conheça o Núcleo San’Galo.">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">{site.name}</p>
+        <h1>{site.tagline}</h1>
+        <p class="lede">{site.complement}</p>
+        <div class="hero-actions cluster">
+          <a class="btn btn-primary" href={url('/especialidades')}>Conheça nossas especialidades</a>
+          <a class="btn btn-line" href={url('/contato')}>Entre em contato</a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        {
+          hero ? (
+            <img src={hero.src} alt={hero.alt} width="960" height="1200" fetchpriority="high" />
+          ) : (
+            <MediaSlot ratio="hero" label="Fotografia institucional a inserir" />
+          )
+        }
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="apresentacao">
+    <div class="container layout-2 align-center">
+      <div>
+        <p class="eyebrow">O Núcleo</p>
+        <h2 id="apresentacao">Desenvolvimento acontece quando existe cuidado, conhecimento e acolhimento.</h2>
+        <p>{site.presentation}</p>
+        <p>{institucional.proposta[0]}</p>
+        <a class="text-link" href={url('/quem-somos')}>Conheça o Núcleo</a>
+      </div>
+      <figure>
+        <MediaSlot ratio="landscape" label="Fotografia do espaço a inserir" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="band-deep" aria-labelledby="proposta">
+    <div class="container">
+      <div class="section-head light">
+        <p class="eyebrow">Proposta de cuidado</p>
+        <h2 id="proposta">Um trabalho feito com escuta, técnica e presença da família.</h2>
+      </div>
+      <ol class="principles">
+        {
+          principles.map((item, index) => (
+            <li>
+              <span>{String(index + 1).padStart(2, '0')}</span>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="especialidades">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Especialidades</p>
+        <h2 id="especialidades">Cuidado especializado em cada etapa do desenvolvimento.</h2>
+      </div>
+      <div class="chapter-list">
+        {
+          categories.map((category) => (
+            <a class="chapter" href={url(`/especialidades#${category.id}`)}>
+              <MediaSlot ratio="landscape" label="Imagem da frente a inserir" />
+              <div>
+                <h3>{category.title}</h3>
+                <p>{category.text}</p>
+                <span class="text-link">Conhecer os serviços</span>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tight" aria-labelledby="educacao">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Educação</p>
+        <h2 id="educacao">Percursos complementares à escola.</h2>
+      </div>
+      <div class="program-list">
+        <a class="program" href={url('/contraturno-escolar')}>
+          <MediaSlot ratio="landscape" label="Fotografia do contraturno a inserir" />
+          <div>
+            <p class="eyebrow">Ano letivo</p>
+            <h3>Contraturno escolar</h3>
+            <p>Manhã e tarde, com organização dos estudos, leitura, escrita, alfabetização, raciocínio e autonomia.</p>
+            <span class="text-link">Conhecer a proposta</span>
+          </div>
+        </a>
+        <a class="program" href={url('/colonia-de-ferias')}>
+          <MediaSlot ratio="landscape" label="Fotografia da colônia a inserir" />
+          <div>
+            <p class="eyebrow">Temporada</p>
+            <h3>Colônia de férias</h3>
+            <p>Programação sazonal de atividades recreativas, educativas e artísticas, atualizada a cada edição.</p>
+            <span class="text-link">Ver a edição</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="equipe">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Equipe</p>
+        <h2 id="equipe">Profissionais que compartilham conhecimento e compromisso com o desenvolvimento.</h2>
+      </div>
+      <div class="portrait-grid">
+        {
+          team.map((member) => {
+            const photo = publishedImage(member.photo, member.photoAlt);
+            return (
+              <a class="portrait" href={url(`/equipe#${member.id}`)}>
+                {
+                  photo ? (
+                    <img src={photo.src} alt={photo.alt} width="640" height="800" loading="lazy" decoding="async" />
+                  ) : (
+                    <MediaSlot ratio="portrait" label="Retrato profissional a inserir" />
+                  )
+                }
+                <h3>{member.name}</h3>
+                <p class="role">{member.role}</p>
+                <p>{member.blurb}</p>
+              </a>
+            );
+          })
+        }
+      </div>
+      <p class="section-action">
+        <a class="btn btn-primary" href={url('/equipe')}>Conheça nossa equipe</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-paper" aria-labelledby="estrutura">
+    <div class="container space-layout">
+      <div>
+        <p class="eyebrow">Estrutura</p>
+        <h2 id="estrutura">Um espaço pensado para acolher, desenvolver e transformar trajetórias.</h2>
+        <p class="lede">Recepção, salas de atendimento, consultórios e ambientes de aprendizagem. As fotografias entram quando forem do próprio Núcleo.</p>
+        <a class="btn btn-line" href={url('/estrutura')}>Conheça nossa estrutura</a>
+      </div>
+      <div class="space-frames">
+        <figure class="space-main">
+          {
+            featuredSpace && publishedImage(featuredSpace.image, featuredSpace.alt) ? (
+              <img
+                src={publishedImage(featuredSpace.image, featuredSpace.alt)?.src}
+                alt={publishedImage(featuredSpace.image, featuredSpace.alt)?.alt}
+                width="1200"
+                height="900"
+                loading="lazy"
+                decoding="async"
+              />
+            ) : (
+              <MediaSlot ratio="landscape" label="Fotografia de destaque a inserir" />
+            )
+          }
+          {featuredSpace && <figcaption>{featuredSpace.title}</figcaption>}
+        </figure>
+        <ul class="space-side">
+          {
+            otherSpaces.slice(0, 3).map((item) => (
+              <li>
+                <a href={url('/estrutura')}>
+                  <MediaSlot ratio="square" label="Prévia a inserir" />
+                  <span>{item.title}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="depoimentos">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Famílias</p>
+        <h2 id="depoimentos">A experiência das famílias.</h2>
+        <p class="lede">Depoimentos só serão publicados mediante autorização expressa de quem os viveu.</p>
+      </div>
+      {
+        publishedTestimonials.length === 0 ? (
+          <div class="quote-stage">
+            <p>Nenhum depoimento autorizado está publicado.</p>
+            <p>Este espaço permanece reservado. Não usamos relatos fictícios no lugar da autorização.</p>
+          </div>
+        ) : (
+          <div class="quote-list">
+            {publishedTestimonials.map((item) => (
+              <blockquote>
+                <p>{item.quote}</p>
+                <footer>
+                  <strong>{item.author}</strong>
+                  {item.detail && <span> — {item.detail}</span>}
+                </footer>
+              </blockquote>
+            ))}
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="section section-paper" aria-labelledby="conteudos">
+    <div class="container">
+      <div class="section-head split-head">
+        <div>
+          <p class="eyebrow">Editorial</p>
+          <h2 id="conteudos">Conteúdos e orientações.</h2>
+        </div>
+        <a class="text-link" href={url('/conteudos')}>Ver todos os conteúdos</a>
+      </div>
+      {
+        artigos.length > 0 ? (
+          <div class="editorial-grid">
+            {artigos.map((artigo) => {
+              const cover = publishedImage(artigo.data.cover, artigo.data.coverAlt);
+              return (
+                <a class="editorial" href={url(`/conteudos/${artigo.id}`)}>
+                  {
+                    cover ? (
+                      <img src={cover.src} alt={cover.alt} width="800" height="520" loading="lazy" decoding="async" />
+                    ) : (
+                      <MediaSlot ratio="landscape" label="Capa a inserir" />
+                    )
+                  }
+                  <p class="meta">{artigo.data.category} · {formatDate(artigo.data.pubDate)}</p>
+                  <h3>{artigo.data.title}</h3>
+                  <p>{artigo.data.description}</p>
+                </a>
+              );
+            })}
+          </div>
+        ) : (
+          <div class="editorial-grid">
+            {reservedTopics.map((topic) => (
+              <article class="editorial">
+                <MediaSlot ratio="landscape" label="Capa a inserir" />
+                <p class="meta">A publicar</p>
+                <h3>{topic}</h3>
+                <p>O material deste tema será publicado depois da revisão das profissionais. Não há artigo provisório no lugar do texto revisado.</p>
+              </article>
+            ))}
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="cta-wrap" aria-label="Convite para contato">
+    <div class="container">
+      <div class="cta-band">
+        <h2>Vamos conversar sobre o desenvolvimento e as possibilidades de cuidado?</h2>
+        <p>Se você busca um espaço de escuta para uma criança, um adulto ou uma família, a equipe está disponível para conversar. O primeiro contato não pede informações de saúde.</p>
+        <a class="btn btn-light" href={whatsappLink(messages.contact)} target="_blank" rel="noopener noreferrer">
+          Fale com nossa equipe<span class="sr-only"> (abre em nova aba)</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

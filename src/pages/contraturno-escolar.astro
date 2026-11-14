@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Gallery from '../components/Gallery.astro';
+import MediaSlot from '../components/MediaSlot.astro';
+import PageHero from '../components/PageHero.astro';
+import { contraturno, practicalLabels } from '../data/contraturno';
+import { messages, whatsappLink } from '../lib/whatsapp';
+
+const wa = whatsappLink(messages.contraturno);
+---
+
+<BaseLayout
+  title="Contraturno escolar"
+  description="Contraturno escolar do Núcleo San’Galo, nos períodos da manhã e da tarde, com acompanhamento dos estudos."
+>
+  <PageHero
+    eyebrow="Educação"
+    title="Contraturno escolar"
+    lede="Um período complementar à escola para organizar os estudos e desenvolver habilidades acadêmicas, com turmas de manhã e de tarde."
+  >
+    <Breadcrumbs slot="crumbs" items={[{ label: 'Início', href: '/' }, { label: 'Contraturno escolar', href: '/contraturno-escolar/' }]} />
+  </PageHero>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>O que é</h2>
+      {contraturno.intro.map((paragraph) => <p>{paragraph}</p>)}
+      <h2>Para quem é indicado</h2>
+      <p>{contraturno.indicado}</p>
+      <h2>Proposta pedagógica</h2>
+      <p>A rotina combina o acompanhamento das tarefas da escola com atividades de desenvolvimento acadêmico. Os eixos abaixo organizam essa proposta.</p>
+    </div>
+    <div class="container card-grid">
+      {
+        contraturno.topics.map((topic) => (
+          <article class="card">
+            <h3>{topic.title}</h3>
+            <p>{topic.text}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container stack">
+      {
+        contraturno.periods.map((period) => (
+          <article class="period" id={period.id}>
+            <h2>{period.title}</h2>
+            <p>{period.text}</p>
+            <dl class="fact-list">
+              {practicalLabels.map((field) => (
+                <div>
+                  <dt>{field.label}</dt>
+                  <dd>{period.practical[field.key] ?? <span class="pending">A confirmar</span>}</dd>
+                </div>
+              ))}
+            </dl>
+            <h3>Fotografias</h3>
+            {
+              period.fotos.length > 0 ? (
+                <Gallery
+                  items={period.fotos.map((photo, index) => ({
+                    id: `${period.id}-${index}`,
+                    title: period.title,
+                    image: photo.src,
+                    alt: photo.alt,
+                  }))}
+                />
+              ) : (
+                <MediaSlot ratio="landscape" label="Fotografia real das atividades a inserir" />
+              )
+            }
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="notice">
+        <p>Não há inscrição online ativa nesta página. Faixa etária, horários, modalidades, investimento e matrícula serão publicados quando o Núcleo os definir.</p>
+      </div>
+      <p class="section-action">
+        <a class="btn btn-copper" href={wa} target="_blank" rel="noopener noreferrer">
+          Quero conhecer o contraturno escolar<span class="sr-only"> (abre em nova aba)</span>
+        </a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

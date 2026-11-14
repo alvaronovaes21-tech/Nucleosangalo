@@ -1,0 +1,108 @@
+---
+import { navigation } from '../data/navigation';
+import { isActive } from '../lib/paths';
+import { messages, whatsappLink } from '../lib/whatsapp';
+import Logo from './Logo.astro';
+
+const current = Astro.url.pathname;
+const wa = whatsappLink(messages.header);
+---
+
+<header class="site-header">
+  <div class="container header-bar">
+    <a class="brand" href="/">
+      <Logo />
+    </a>
+    <div class="header-tools">
+      <a class="btn btn-primary header-cta" href={wa} target="_blank" rel="noopener noreferrer">
+        Fale conosco<span class="sr-only"> (abre em nova aba)</span>
+      </a>
+      <button
+        class="menu-button"
+        type="button"
+        data-menu-button
+        aria-expanded="false"
+        aria-controls="site-menu"
+      >
+        <span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span data-menu-label>Menu</span>
+      </button>
+    </div>
+    <nav id="site-menu" class="site-nav" aria-label="Principal" data-open="false">
+      <ul>
+        {
+          navigation.map((item) => (
+            <li>
+              <a href={item.href} aria-current={isActive(current, item.href) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+  <noscript>
+    <nav class="noscript-nav" aria-label="Páginas do site">
+      <ul>
+        {
+          navigation.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </noscript>
+</header>
+
+<script>
+  const desktopQuery = '(min-width: 1240px)';
+  const button = document.querySelector('[data-menu-button]');
+  const nav = document.querySelector('#site-menu');
+
+  if (button instanceof HTMLButtonElement && nav instanceof HTMLElement) {
+    const label = button.querySelector('[data-menu-label]');
+    const links = () => Array.from(nav.querySelectorAll('a'));
+
+    const setOpen = (open) => {
+      button.setAttribute('aria-expanded', String(open));
+      nav.setAttribute('data-open', String(open));
+      document.body.classList.toggle('nav-open', open);
+      if (label) label.textContent = open ? 'Fechar' : 'Menu';
+    };
+
+    button.addEventListener('click', () => {
+      const open = button.getAttribute('aria-expanded') !== 'true';
+      setOpen(open);
+      if (open) links()[0]?.focus();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      const open = button.getAttribute('aria-expanded') === 'true';
+      if (!open) return;
+      if (event.key === 'Escape') {
+        setOpen(false);
+        button.focus();
+        return;
+      }
+      if (event.key !== 'Tab' || window.matchMedia(desktopQuery).matches) return;
+      const items = links();
+      if (items.length === 0) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        button.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        button.focus();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.matchMedia(desktopQuery).matches) setOpen(false);
+    });
+  }
+</script>
