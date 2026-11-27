@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Gallery from '../components/Gallery.astro';
 import PageHero from '../components/PageHero.astro';
-import { colonia, coloniaIntro } from '../data/colonia';
+import { colonia, coloniaBlocks, coloniaClosing, coloniaIntro } from '../data/colonia';
 import { isHttpsUrl } from '../lib/safe-url';
 import { messages, whatsappLink } from '../lib/whatsapp';
 
@@ -19,21 +19,21 @@ const facts = [
   { label: 'Disponibilidade de vagas', value: colonia.vagas },
 ];
 const activityGroups = [
-  { title: 'Programação', items: colonia.programacao },
+  { title: 'Nossa programação pode contemplar', items: colonia.programacao },
   { title: 'Atividades recreativas', items: colonia.recreativas },
   { title: 'Atividades educativas', items: colonia.educativas },
   { title: 'Atividades artísticas', items: colonia.artisticas },
-];
+].filter((group) => group.items.length > 0);
 ---
 
 <BaseLayout
   title="Colônia de férias"
-  description="Colônia de férias do Núcleo San’Galo: página sazonal para tema, datas, programação e inscrições de cada edição."
+  description="Colônia de férias do Núcleo San’Galo: férias para brincar, descobrir, criar e desenvolver."
 >
   <PageHero
     eyebrow="Temporada"
     title="Colônia de férias"
-    lede="Uma página feita para mudar a cada edição. Datas, horários, vagas e valores só aparecem quando a equipe os confirma."
+    lede="Férias para brincar, descobrir, criar e desenvolver!"
   >
     <Breadcrumbs slot="crumbs" items={[{ label: 'Início', href: '/' }, { label: 'Colônia de férias', href: '/colonia-de-ferias/' }]} />
   </PageHero>
@@ -43,11 +43,26 @@ const activityGroups = [
       <h2>Apresentação</h2>
       {coloniaIntro.map((paragraph) => <p>{paragraph}</p>)}
       {
-        colonia.apresentacao ? (
-          <p>{colonia.apresentacao}</p>
-        ) : (
-          <p class="pending">A apresentação específica da próxima edição será publicada pelo Núcleo.</p>
-        )
+        coloniaBlocks.map((block) => (
+          <div>
+            <h2>{block.title}</h2>
+            <p>{block.text}</p>
+          </div>
+        ))
+      }
+      {colonia.apresentacao && <p>{colonia.apresentacao}</p>}
+      <h2>Uma experiência cheia de possibilidades</h2>
+    </div>
+    <div class="container card-grid">
+      {
+        activityGroups.map((group) => (
+          <article class="card">
+            <h3>{group.title}</h3>
+            <ul class="plain-list">
+              {group.items.map((item) => <li>{item}</li>)}
+            </ul>
+          </article>
+        ))
       }
     </div>
   </section>
@@ -68,21 +83,8 @@ const activityGroups = [
           ))
         }
       </dl>
-      <div class="card-grid section-action">
-        {
-          activityGroups.map((group) => (
-            <article class="card">
-              <h3>{group.title}</h3>
-              {group.items.length > 0 ? (
-                <ul class="plain-list">
-                  {group.items.map((item) => <li>{item}</li>)}
-                </ul>
-              ) : (
-                <p class="pending">A programação desta edição será publicada pelo Núcleo.</p>
-              )}
-            </article>
-          ))
-        }
+      <div class="prose">
+        {coloniaClosing.map((paragraph) => <p>{paragraph}</p>)}
       </div>
       <p class="section-action">
         {
@@ -92,7 +94,7 @@ const activityGroups = [
             </a>
           ) : (
             <a class="btn btn-copper" href={wa} target="_blank" rel="noopener noreferrer">
-              Consultar inscrição pelo WhatsApp<span class="sr-only"> (abre em nova aba)</span>
+              Entrar em contato pelo WhatsApp<span class="sr-only"> (abre em nova aba)</span>
             </a>
           )
         }

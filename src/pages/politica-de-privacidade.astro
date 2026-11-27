@@ -12,7 +12,7 @@ import { site } from '../data/site';
   <PageHero
     eyebrow="Privacidade"
     title="Política de Privacidade"
-    lede="Versão de 13 de novembro de 2026, descrevendo o que este site faz hoje. O texto deve ser revisto pelo Núcleo antes da publicação definitiva."
+    lede="Versão de 27 de novembro de 2026, descrevendo o que este site faz hoje. O texto deve ser revisto pelo Núcleo antes da publicação definitiva."
   >
     <Breadcrumbs
       slot="crumbs"
@@ -27,7 +27,15 @@ import { site } from '../data/site';
     <div class="container prose">
       <h2>1. Quem é responsável</h2>
       <p>
-        O controlador dos dados tratados no contexto deste site é o {site.name}. Razão social, CNPJ, endereço completo e o contato do encarregado ainda serão incluídos quando o Núcleo os informar.
+        O controlador dos dados tratados no contexto deste site é o {site.name}.
+        {site.address && <> Endereço: {site.address}</>}
+        {site.email && (
+          <>
+            {' '}
+            E-mail institucional: <a href={`mailto:${site.email}`}>{site.email}</a>.
+          </>
+        )}
+        Razão social, CNPJ e o contato do encarregado ainda serão incluídos quando o Núcleo os informar.
       </p>
 
       <h2>2. O que esta política cobre</h2>
@@ -77,7 +85,7 @@ import { site } from '../data/site';
       <p>
         O botão “Como chegar” abre o Google Maps no endereço indicado pelo Núcleo: <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer">ver localização<span class="sr-only"> (abre em nova aba)</span></a>.
         O site não incorpora o mapa, para não carregar recursos do Google antes desse clique. O uso do mapa segue a <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">política do Google<span class="sr-only"> (abre em nova aba)</span></a>.
-        O endereço por extenso ainda não está publicado.
+        {site.address ? <>O endereço publicado é {site.address}.</> : <>O endereço por extenso ainda não está publicado.</>}
       </p>
 
       <h2>8. Hospedagem e registros técnicos</h2>
@@ -120,13 +128,20 @@ import { site } from '../data/site';
 
       <h2>14. Como solicitar</h2>
       <p>
-        O encarregado pelo tratamento de dados ainda não foi designado publicamente, e o e-mail institucional ainda não está nesta página. Até que esse canal próprio seja publicado, pedidos relacionados à privacidade podem ser enviados pelo WhatsApp oficial, com o assunto identificado como “Privacidade”.
-        Esse caminho é temporário: o Núcleo deve publicar um e-mail específico para esses pedidos, separado do atendimento clínico.
+        O encarregado pelo tratamento de dados ainda não foi designado publicamente.
+        {site.email && (
+          <>
+            {' '}
+            O e-mail institucional publicado é <a href={`mailto:${site.email}`}>{site.email}</a>.
+          </>
+        )}
+        Pedidos relacionados à privacidade podem ser enviados por esse e-mail ou pelo WhatsApp oficial, com o assunto identificado como “Privacidade”.
+        O Núcleo ainda não publicou um e-mail exclusivo do encarregado, separado do atendimento.
       </p>
 
       <h2>15. Atualizações</h2>
       <p>
-        Esta política será atualizada quando o formulário passar a enviar dados, quando o endereço, o e-mail ou o encarregado forem definidos, ou quando a forma de hospedagem mudar. A data no topo da página acompanha a versão vigente.
+        Esta política será atualizada quando o formulário passar a enviar dados, quando o encarregado for designado ou quando a forma de hospedagem mudar. A data no topo da página acompanha a versão vigente.
       </p>
     </div>
   </article>

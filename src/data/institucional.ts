@@ -22,4 +22,4 @@ export const institucional = {
 };
 
 export const serviceDisclaimer =
-  'Apresentação institucional. Condições de atendimento, duração, horários e investimento são informados pela equipe e não estão publicados enquanto não forem definidos pelo Núcleo.';
+  'Condições de atendimento, duração, horários e investimento são informados pela equipe. Entre em contato para conhecer os atendimentos e verificar a disponibilidade.';

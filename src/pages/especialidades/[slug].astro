@@ -51,7 +51,7 @@ const schema = {
       <h2>Descrição</h2>
       {service.description.map((paragraph) => <p>{paragraph}</p>)}
 
-      <h2>Objetivos</h2>
+      <h2>{service.objectivesLabel ?? 'Objetivos'}</h2>
       <ul>
         {service.objectives.map((item) => <li>{item}</li>)}
       </ul>

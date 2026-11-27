@@ -9,12 +9,12 @@ import { serviceDisclaimer } from '../../data/institucional';
 
 <BaseLayout
   title="Especialidades"
-  description="Serviços de saúde, aprendizagem, educação complementar e formação profissional do Núcleo San’Galo."
+  description="Serviços de saúde e desenvolvimento, aprendizagem, educação complementar e formação profissional do Núcleo San’Galo."
 >
   <PageHero
     eyebrow="Serviços"
     title="Especialidades"
-    lede="Quatro frentes de atuação. Cada serviço tem sua página, sem condições clínicas, horários ou valores que o Núcleo ainda não definiu."
+    lede="Saúde e desenvolvimento, aprendizagem, educação complementar e formação profissional. Horários e condições de atendimento são confirmados pela equipe."
   >
     <Breadcrumbs slot="crumbs" items={[{ label: 'Início', href: '/' }, { label: 'Especialidades', href: '/especialidades/' }]} />
   </PageHero>
@@ -33,6 +33,13 @@ import { serviceDisclaimer } from '../../data/institucional';
                 <p class="lede">{category.text}</p>
               </div>
             </div>
+            {
+              category.intro && category.intro.length > 0 && (
+                <div class="prose">
+                  {category.intro.map((paragraph) => <p>{paragraph}</p>)}
+                </div>
+              )
+            }
             <div class="service-index">
               {services
                 .filter((service) => service.category === category.id)
@@ -44,6 +51,13 @@ import { serviceDisclaimer } from '../../data/institucional';
                   </a>
                 ))}
             </div>
+            {
+              category.closing && category.closing.length > 0 && (
+                <div class="prose">
+                  {category.closing.map((paragraph) => <p>{paragraph}</p>)}
+                </div>
+              )
+            }
           </div>
         ))
       }

@@ -17,54 +17,43 @@ const emptyPractical = (): PracticalInfo => ({
 });
 
 export const contraturno = {
+  subtitle:
+    'Muito além das tarefas escolares: um espaço para aprender, desenvolver e conquistar autonomia.',
   intro: [
-    'O contraturno escolar é o período complementar à escola, dedicado ao acompanhamento das atividades escolares e ao desenvolvimento de habilidades acadêmicas.',
-    'A proposta reúne organização dos estudos, leitura e escrita, alfabetização, raciocínio e autonomia. A rotina de cada turma será detalhada quando horários e grupos estiverem definidos.',
+    'Cada criança possui seu próprio ritmo de aprendizagem. Algumas precisam de mais tempo, outras de estratégias diferentes e muitas se beneficiam de um acompanhamento mais próximo para desenvolver suas habilidades.',
+    'O Contraturno Escolar do Núcleo San’Galo de Desenvolvimento foi pensado para oferecer acompanhamento pedagógico em um ambiente acolhedor, organizado e estimulante.',
+    'Nossa proposta é complementar a experiência escolar, favorecendo a aprendizagem, a autonomia e o desenvolvimento de habilidades importantes para a vida acadêmica.',
   ],
+  individualidade:
+    'Entendemos que aprender não é apenas reproduzir conteúdos. É desenvolver estratégias, construir conhecimentos, experimentar possibilidades e conquistar independência. Por isso, nosso acompanhamento considera as necessidades e o nível de aprendizagem de cada criança.',
   indicado:
-    'É indicado para estudantes cujas famílias buscam um espaço acompanhado, no contraturno da escola, para organizar os estudos e desenvolver habilidades acadêmicas. A faixa etária atendida será publicada quando o Núcleo a definir.',
+    'Crianças em idade escolar que precisam de acompanhamento pedagógico complementar, apoio nas atividades escolares ou estímulos direcionados ao desenvolvimento de habilidades acadêmicas.',
+  comoFunciona:
+    'O serviço é organizado em modalidades de frequência semanal, com acompanhamento pedagógico em horários previamente definidos. Entre em contato para conhecer a disponibilidade de vagas, os horários e as modalidades.',
+  closing:
+    'Um lugar onde aprender também pode ser uma experiência positiva. Consulte nossas condições de matrícula pelo WhatsApp.',
   topics: [
-    {
-      title: 'Acompanhamento das atividades escolares',
-      text: 'Apoio à organização das tarefas encaminhadas pela escola, no ritmo de cada estudante.',
-    },
-    {
-      title: 'Organização dos estudos',
-      text: 'Orientação para planejar o tempo, separar materiais e criar uma rotina de estudo.',
-    },
-    {
-      title: 'Leitura e escrita',
-      text: 'Práticas de leitura e de produção de texto integradas à rotina do contraturno.',
-    },
-    {
-      title: 'Alfabetização',
-      text: 'Atividades de alfabetização para quem está nesse percurso, conduzidas pela equipe pedagógica.',
-    },
-    {
-      title: 'Raciocínio',
-      text: 'Situações de raciocínio ligadas aos conteúdos e aos desafios do cotidiano escolar.',
-    },
-    {
-      title: 'Autonomia',
-      text: 'Incentivo à autonomia na organização pessoal e na condução das próprias atividades.',
-    },
-    {
-      title: 'Habilidades acadêmicas',
-      text: 'Desenvolvimento de habilidades que sustentam a aprendizagem escolar, conforme o percurso de cada grupo.',
-    },
+    { title: 'Acompanhamento das atividades escolares', text: '' },
+    { title: 'Apoio à alfabetização e ao letramento', text: '' },
+    { title: 'Desenvolvimento da leitura e da escrita', text: '' },
+    { title: 'Atividades de raciocínio lógico-matemático', text: '' },
+    { title: 'Estímulo às habilidades cognitivas', text: '' },
+    { title: 'Organização da rotina de estudos', text: '' },
+    { title: 'Desenvolvimento da autonomia', text: '' },
+    { title: 'Atividades pedagógicas planejadas', text: '' },
   ],
   periods: [
     {
       id: 'manha',
       title: 'Contraturno no período da manhã',
-      text: 'Turma do período da manhã. A rotina segue a proposta pedagógica do contraturno, com horários próprios desta faixa do dia.',
+      text: 'Turma do período da manhã, com horários próprios desta faixa do dia. Vagas, horários e modalidades são informados pela equipe no contato.',
       practical: emptyPractical(),
       fotos: [] as { src: string; alt: string }[],
     },
     {
       id: 'tarde',
       title: 'Contraturno no período da tarde',
-      text: 'Turma do período da tarde. A rotina segue a proposta pedagógica do contraturno, com horários próprios desta faixa do dia.',
+      text: 'Turma do período da tarde, com horários próprios desta faixa do dia. Vagas, horários e modalidades são informados pela equipe no contato.',
       practical: emptyPractical(),
       fotos: [] as { src: string; alt: string }[],
     },

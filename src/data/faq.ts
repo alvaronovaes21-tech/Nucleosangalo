@@ -1,3 +1,5 @@
+import { site } from './site';
+
 export const faqs = [
   {
     question: 'Como faço para agendar ou pedir informações?',
@@ -7,12 +9,12 @@ export const faqs = [
   {
     question: 'Quais serviços estão disponíveis?',
     answer:
-      'O Núcleo apresenta serviços de saúde e desenvolvimento psicológico, aprendizagem e desenvolvimento pedagógico, educação complementar — contraturno escolar e colônia de férias — e formação profissional. A disponibilidade de cada atendimento é confirmada pela equipe.',
+      'O Núcleo apresenta serviços de saúde e desenvolvimento, aprendizagem e desenvolvimento pedagógico, contraturno escolar, colônia de férias e formação profissional. A disponibilidade de cada atendimento é confirmada pela equipe.',
   },
   {
     question: 'Onde fica o Núcleo?',
     answer:
-      'A localização oficial está no Google Maps, no botão Como chegar. O endereço completo por extenso ainda será publicado no site.',
+      `O Núcleo fica na ${site.address} A localização oficial também abre no Google Maps, no botão Como chegar.`,
   },
   {
     question: 'O site informa valores, horários e matrícula?',

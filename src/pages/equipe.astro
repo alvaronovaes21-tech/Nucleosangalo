@@ -4,7 +4,7 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import CtaBand from '../components/CtaBand.astro';
 import MediaSlot from '../components/MediaSlot.astro';
 import PageHero from '../components/PageHero.astro';
-import { team } from '../data/team';
+import { team, teamSection } from '../data/team';
 import { url } from '../lib/paths';
 import { publishedImage } from '../lib/safe-url';
 import { messages, whatsappLink } from '../lib/whatsapp';
@@ -12,18 +12,21 @@ import { messages, whatsappLink } from '../lib/whatsapp';
 
 <BaseLayout
   title="Nossa equipe"
-  description="Tâmara San’Galo, Raquel e Dart, profissionais responsáveis pelo Núcleo San’Galo de Desenvolvimento."
+  description="Tâmara San’Galo, Raquel Gomes e Dart Sangalo, profissionais do Núcleo San’Galo de Desenvolvimento."
 >
   <PageHero
     eyebrow="Pessoas"
     title="Nossa equipe"
-    lede="Três profissionais responsáveis pelo Núcleo. São publicados apenas formação e temas de atuação já informados. O restante aguarda o material da equipe."
+    lede={teamSection.subtitle}
   >
     <Breadcrumbs slot="crumbs" items={[{ label: 'Início', href: '/' }, { label: 'Nossa equipe', href: '/equipe/' }]} />
   </PageHero>
 
   <section class="section">
     <div class="container stack">
+      <div class="prose">
+        {teamSection.intro.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
       {
         team.map((member) => {
           const photo = publishedImage(member.photo, member.photoAlt);
@@ -97,8 +100,8 @@ import { messages, whatsappLink } from '../lib/whatsapp';
   </section>
 
   <CtaBand
-    title="Fale com a equipe"
-    text="O contato não pede informações de saúde. A conversa inicial acontece pelo WhatsApp."
+    title={teamSection.closingTitle}
+    text={teamSection.closing}
     primary={{ href: whatsappLink(messages.contact), label: 'Falar pelo WhatsApp', external: true }}
     secondary={{ href: url('/contato'), label: 'Página de contato' }}
   />

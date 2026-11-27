@@ -5,7 +5,7 @@ import MediaSlot from '../components/MediaSlot.astro';
 import { categories } from '../data/services';
 import { site } from '../data/site';
 import { spaces } from '../data/estrutura';
-import { team } from '../data/team';
+import { team, teamSection } from '../data/team';
 import { testimonials } from '../data/testimonials';
 import { institucional } from '../data/institucional';
 import { articleCategories } from '../data/taxonomy';
@@ -140,7 +140,7 @@ const principles = [
           <div>
             <p class="eyebrow">Ano letivo</p>
             <h3>Contraturno escolar</h3>
-            <p>Manhã e tarde, com organização dos estudos, leitura, escrita, alfabetização, raciocínio e autonomia.</p>
+            <p>Muito além das tarefas escolares: um espaço para aprender, desenvolver e conquistar autonomia.</p>
             <span class="text-link">Conhecer a proposta</span>
           </div>
         </a>
@@ -149,7 +149,7 @@ const principles = [
           <div>
             <p class="eyebrow">Temporada</p>
             <h3>Colônia de férias</h3>
-            <p>Programação sazonal de atividades recreativas, educativas e artísticas, atualizada a cada edição.</p>
+            <p>Férias para brincar, descobrir, criar e desenvolver.</p>
             <span class="text-link">Ver a edição</span>
           </div>
         </a>
@@ -161,7 +161,8 @@ const principles = [
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">Equipe</p>
-        <h2 id="equipe">Profissionais que compartilham conhecimento e compromisso com o desenvolvimento.</h2>
+        <h2 id="equipe">{teamSection.subtitle}</h2>
+        {teamSection.intro.map((paragraph) => <p>{paragraph}</p>)}
       </div>
       <div class="portrait-grid">
         {

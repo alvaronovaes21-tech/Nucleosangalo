@@ -2,16 +2,41 @@ import { url } from '../lib/paths';
 
 export type CategoryId = 'saude' | 'aprendizagem' | 'educacao' | 'formacao';
 
-export const categories: { id: CategoryId; title: string; text: string }[] = [
+export type Category = {
+  id: CategoryId;
+  title: string;
+  text: string;
+  intro?: string[];
+  closing?: string[];
+};
+
+export const categories: Category[] = [
   {
     id: 'saude',
-    title: 'Saúde e desenvolvimento psicológico',
-    text: 'Atendimentos e avaliação ligados ao cuidado psicológico e ao desenvolvimento.',
+    title: 'Saúde e desenvolvimento',
+    text: 'Cuidado especializado para compreender, acolher e desenvolver.',
+    intro: [
+      'A saúde emocional, o comportamento e o desenvolvimento estão profundamente conectados.',
+      'No Núcleo San’Galo de Desenvolvimento, oferecemos serviços voltados à compreensão das necessidades individuais, ao fortalecimento das habilidades e à promoção da saúde e da qualidade de vida.',
+      'Nossa atuação considera a história, as características e o contexto de cada pessoa, com intervenções fundamentadas e acompanhamento individualizado.',
+    ],
+    closing: [
+      'Promover um cuidado responsável, individualizado e fundamentado, considerando a pessoa em sua integralidade.',
+      'Entre em contato para conhecer nossos atendimentos e verificar a disponibilidade de horários.',
+    ],
   },
   {
     id: 'aprendizagem',
     title: 'Aprendizagem e desenvolvimento pedagógico',
-    text: 'Serviços psicopedagógicos e pedagógicos para o percurso de aprendizagem.',
+    text: 'Aprender é um processo. Cada conquista merece ser valorizada.',
+    intro: [
+      'A aprendizagem acontece de diferentes maneiras e em diferentes ritmos.',
+      'No Núcleo San’Galo de Desenvolvimento, trabalhamos para compreender as necessidades de cada pessoa e desenvolver estratégias que favoreçam a construção do conhecimento, a autonomia e a confiança no processo de aprender.',
+    ],
+    closing: [
+      'Não trabalhamos apenas para que a criança alcance uma resposta correta ou conclua uma atividade. Trabalhamos para que ela desenvolva habilidades, conquiste autonomia e construa uma relação mais positiva com a aprendizagem.',
+      'Conheça nossas possibilidades de acompanhamento.',
+    ],
   },
   {
     id: 'educacao',
@@ -21,7 +46,16 @@ export const categories: { id: CategoryId; title: string; text: string }[] = [
   {
     id: 'formacao',
     title: 'Formação e desenvolvimento profissional',
-    text: 'Supervisão, capacitação e atividades formativas anunciadas quando houver edição.',
+    text: 'Conhecimento que transforma a prática.',
+    intro: [
+      'A atuação profissional exige atualização constante, aprofundamento teórico e desenvolvimento de habilidades práticas.',
+      'No Núcleo San’Galo de Desenvolvimento, acreditamos que investir na formação de profissionais é também contribuir para a qualidade dos serviços oferecidos à sociedade.',
+      'Por isso, desenvolvemos experiências formativas voltadas à ampliação do conhecimento e ao aprimoramento das práticas em saúde, educação e desenvolvimento humano.',
+    ],
+    closing: [
+      'Aprender, compartilhar e evoluir. Nosso compromisso é aproximar conhecimento e prática, contribuindo para uma atuação profissional mais consciente, responsável e qualificada.',
+      'Conheça nossa agenda de cursos, supervisões e capacitações.',
+    ],
   },
 ];
 
@@ -36,6 +70,7 @@ export type ServicePage = ServiceBase & {
   kind: 'page';
   description: string[];
   objectives: string[];
+  objectivesLabel?: string;
   audience: string;
   howItWorks: string[];
 };
@@ -47,118 +82,158 @@ export type ServiceLink = ServiceBase & {
 
 export type Service = ServicePage | ServiceLink;
 
-const page = (
-  data: Omit<ServicePage, 'kind'>,
-): ServicePage => ({ kind: 'page', ...data });
+const page = (data: Omit<ServicePage, 'kind'>): ServicePage => ({ kind: 'page', ...data });
+
+const psicologia =
+  'O atendimento psicológico oferece um espaço de escuta, acolhimento e acompanhamento, considerando os aspectos emocionais, comportamentais e relacionais. O trabalho é desenvolvido de acordo com as necessidades de cada pessoa, respeitando sua individualidade e seu momento de vida.';
+
+const supervisao =
+  'Um espaço de reflexão, orientação e aprimoramento da prática profissional. A supervisão oferece suporte para análise de casos, discussão de estratégias de intervenção, planejamento de objetivos e desenvolvimento do raciocínio clínico.';
+
+const palestrasEWorkshops =
+  'Encontros formativos destinados a instituições, equipes, escolas e profissionais interessados em ampliar conhecimentos sobre saúde, educação, inclusão e desenvolvimento humano.';
+
+const temasFormacao = [
+  'Neurodiversidade',
+  'Análise do Comportamento',
+  'Acompanhamento Terapêutico',
+  'Manejo de comportamentos desafiadores',
+  'Desenvolvimento infantil',
+  'Inclusão e práticas educacionais',
+  'Estratégias de intervenção',
+];
 
 export const services: Service[] = [
   page({
     slug: 'atendimento-psicologico-infantil',
     title: 'Atendimento psicológico infantil',
     category: 'saude',
-    summary: 'Acolhimento psicológico de crianças, em diálogo com a família.',
+    summary: 'Espaço de escuta, acolhimento e acompanhamento para crianças.',
     description: [
-      'O atendimento psicológico infantil faz parte da frente de saúde e desenvolvimento do Núcleo San’Galo. É um espaço de escuta da criança e de conversa com quem cuida dela.',
-      'A frequência, a duração e a condução de cada processo são definidas pela profissional responsável. Esta página não publica um protocolo fechado nem uma lista de quadros clínicos.',
+      psicologia,
+      'Público atendido nesta modalidade: crianças. O atendimento psicológico do Núcleo também é oferecido a adultos.',
     ],
     objectives: [
-      'Acolher a criança e a família.',
-      'Compreender a demanda que motivou a busca pelo atendimento.',
-      'Orientar, com a equipe, os próximos passos possíveis.',
+      'Oferecer um espaço de escuta, acolhimento e acompanhamento.',
+      'Considerar os aspectos emocionais, comportamentais e relacionais.',
+      'Respeitar a individualidade e o momento de vida de cada pessoa.',
     ],
-    audience:
-      'Crianças e suas famílias. A adequação do atendimento é avaliada no contato inicial. Este site não faz triagem clínica.',
+    audience: 'Crianças.',
     howItWorks: [
-      'O contato inicial é informativo, pelo WhatsApp ou pela página de contato.',
-      'A equipe explica como o atendimento acontece e o que é necessário para começar.',
-      'Horários e investimento não estão publicados porque ainda serão definidos pelo Núcleo.',
+      'O contato inicial é feito pelo WhatsApp ou pela página de contato.',
+      'A equipe apresenta o atendimento e verifica a disponibilidade de horários.',
+      'O trabalho segue de acordo com as necessidades, a individualidade e o momento de vida de cada criança.',
     ],
   }),
   page({
     slug: 'atendimento-psicologico-adulto',
     title: 'Atendimento psicológico adulto',
     category: 'saude',
-    summary: 'Atendimento psicológico para adultos que buscam um espaço de escuta e cuidado.',
+    summary: 'Espaço de escuta, acolhimento e acompanhamento para adultos.',
     description: [
-      'O atendimento psicológico adulto integra a frente de saúde e desenvolvimento do Núcleo.',
-      'O processo é individual e combinado com a profissional. O site não descreve uma abordagem única, um número de sessões nem indicações clínicas específicas.',
+      psicologia,
+      'Público atendido nesta modalidade: adultos. O atendimento psicológico do Núcleo também é oferecido a crianças.',
     ],
     objectives: [
-      'Oferecer um espaço de escuta ao adulto.',
-      'Compreender o pedido trazido pela pessoa.',
-      'Esclarecer o formato do acompanhamento antes do início.',
+      'Oferecer um espaço de escuta, acolhimento e acompanhamento.',
+      'Considerar os aspectos emocionais, comportamentais e relacionais.',
+      'Respeitar a individualidade e o momento de vida de cada pessoa.',
     ],
-    audience: 'Adultos. A indicação do atendimento é conversada diretamente com a equipe.',
+    audience: 'Adultos.',
     howItWorks: [
-      'A pessoa entra em contato pelo WhatsApp ou pela página de contato.',
-      'A equipe informa disponibilidade e o modo de início do atendimento.',
-      'Condições práticas que ainda não foram definidas pelo Núcleo não aparecem nesta página.',
+      'O contato inicial é feito pelo WhatsApp ou pela página de contato.',
+      'A equipe apresenta o atendimento e verifica a disponibilidade de horários.',
+      'O trabalho segue de acordo com as necessidades, a individualidade e o momento de vida de cada pessoa.',
     ],
   }),
   page({
     slug: 'avaliacao-neuropsicologica',
     title: 'Avaliação neuropsicológica',
     category: 'saude',
-    summary: 'Avaliação neuropsicológica conduzida pela equipe do Núcleo.',
+    summary: 'Investigação das habilidades cognitivas e do perfil cognitivo e comportamental.',
     description: [
-      'A avaliação neuropsicológica é um dos serviços de saúde e desenvolvimento.',
-      'Instrumentos, etapas, prazos e forma de devolutiva dependem da demanda e da definição da profissional. O site não promete resultado de avaliação nem descreve condições clínicas atendidas.',
+      'A avaliação neuropsicológica busca investigar o funcionamento de diferentes habilidades cognitivas, como atenção, memória, linguagem, funções executivas, raciocínio e aprendizagem.',
+      'Por meio de entrevistas, instrumentos padronizados, observações e procedimentos técnicos adequados, busca-se compreender o perfil cognitivo e comportamental da pessoa avaliada.',
+      'O processo pode contribuir para a investigação de dificuldades cognitivas, comportamentais e de aprendizagem, auxiliando na compreensão das necessidades e no planejamento de intervenções.',
     ],
     objectives: [
-      'Apresentar o serviço de avaliação neuropsicológica.',
-      'Esclarecer, no contato, se a avaliação é o caminho indicado.',
-      'Informar etapas e prazos diretamente com a equipe.',
+      'Investigar habilidades como atenção, memória, linguagem, funções executivas, raciocínio e aprendizagem.',
+      'Compreender o perfil cognitivo e comportamental da pessoa avaliada.',
+      'Contribuir para a compreensão das necessidades e para o planejamento de intervenções.',
     ],
     audience:
-      'Pessoas para as quais a equipe indicar a avaliação, após o contato inicial. Não há lista pública de condições atendidas.',
+      'Pessoas para as quais a avaliação neuropsicológica for o caminho indicado, a partir do contato com a equipe.',
     howItWorks: [
-      'O primeiro contato serve para a equipe compreender o pedido.',
-      'Se a avaliação for o serviço adequado, a profissional explica as etapas.',
-      'Prazos e investimento são informados nesse contato, não nesta página.',
+      'O processo pode reunir entrevistas, instrumentos padronizados, observações e procedimentos técnicos adequados.',
+      'O contato inicial, pelo WhatsApp ou pela página de contato, esclarece a demanda.',
+      'A equipe informa as etapas e a disponibilidade de horários.',
     ],
   }),
   page({
     slug: 'orientacao-parental',
     title: 'Orientação parental',
     category: 'saude',
-    summary: 'Orientação para mães, pais e responsáveis sobre desenvolvimento e convivência.',
+    summary: 'Suporte às famílias na compreensão do comportamento e do desenvolvimento dos filhos.',
     description: [
-      'A orientação parental é um espaço para quem cuida de crianças e adolescentes e busca apoio para compreender situações do desenvolvimento, da convivência e da rotina.',
-      'Não substitui o atendimento da criança ou do adulto quando a equipe entender que outro serviço é mais adequado.',
+      'A orientação parental oferece suporte às famílias na compreensão do comportamento e do desenvolvimento dos filhos.',
+      'Por meio de encontros orientados, são discutidas estratégias para lidar com desafios cotidianos, fortalecer vínculos, estabelecer rotinas e favorecer o desenvolvimento de habilidades.',
     ],
     objectives: [
-      'Acolher dúvidas de mães, pais e responsáveis.',
-      'Conversar sobre rotina, convivência e desenvolvimento.',
-      'Indicar outros serviços do Núcleo quando fizer sentido.',
+      'Apoiar famílias na compreensão do comportamento e do desenvolvimento dos filhos.',
+      'Discutir estratégias para desafios cotidianos.',
+      'Fortalecer vínculos, rotinas e o desenvolvimento de habilidades.',
     ],
-    audience:
-      'Mães, pais e responsáveis. A participação de outras pessoas da família é definida com a equipe.',
+    audience: 'Mães, pais e responsáveis.',
     howItWorks: [
-      'O contato inicial apresenta a demanda, sem envio de laudos pelo site.',
-      'A equipe explica o formato dos encontros.',
-      'A continuidade é combinada caso a caso.',
+      'Os encontros são orientados e dedicados à compreensão do comportamento e do desenvolvimento dos filhos.',
+      'A família entra em contato pelo WhatsApp ou pela página de contato.',
+      'A equipe informa o formato dos encontros e a disponibilidade de horários.',
+    ],
+  }),
+  page({
+    slug: 'neurodiversidade-e-desenvolvimento-infantil',
+    title: 'Neurodiversidade e desenvolvimento infantil',
+    category: 'saude',
+    summary:
+      'Estratégias individualizadas para comunicação, autonomia, interação social, aprendizagem e participação.',
+    description: [
+      'Compreendemos que cada criança apresenta características, ritmos e necessidades próprias.',
+      'Nossa atuação considera as particularidades do desenvolvimento e busca construir estratégias individualizadas que favoreçam a comunicação, a autonomia, a interação social, a aprendizagem e a participação nos diferentes ambientes.',
+    ],
+    objectives: [
+      'Considerar as características, os ritmos e as necessidades de cada criança.',
+      'Construir estratégias individualizadas.',
+      'Favorecer a comunicação, a autonomia, a interação social, a aprendizagem e a participação nos diferentes ambientes.',
+    ],
+    audience: 'Crianças, com acompanhamento que considera o desenvolvimento de cada uma.',
+    howItWorks: [
+      'O contato inicial apresenta as necessidades da criança, pelo WhatsApp ou pela página de contato.',
+      'A equipe constrói estratégias individualizadas a partir das características, do ritmo e do contexto de cada criança.',
+      'Horários e formato do acompanhamento são confirmados pela equipe.',
     ],
   }),
   page({
     slug: 'atendimento-psicopedagogico',
-    title: 'Atendimento psicopedagógico',
+    title: 'Psicopedagogia',
     category: 'aprendizagem',
-    summary: 'Atendimento voltado à aprendizagem e ao percurso escolar.',
+    summary: 'Compreensão dos processos de aprendizagem e estratégias individualizadas.',
     description: [
-      'O atendimento psicopedagógico integra a frente de aprendizagem do Núcleo.',
-      'O trabalho é definido a partir da demanda de cada estudante. Esta página não descreve um método exclusivo nem lista dificuldades de aprendizagem como condição de entrada.',
+      'A psicopedagogia busca compreender os processos de aprendizagem, identificando fatores que podem interferir no desenvolvimento das habilidades acadêmicas e na relação da pessoa com o conhecimento.',
+      'O acompanhamento envolve estratégias individualizadas, respeitando as características e necessidades de cada indivíduo.',
     ],
+    objectivesLabel: 'Pode contemplar',
     objectives: [
-      'Acolher a queixa relacionada à aprendizagem.',
-      'Compreender o percurso escolar com a família.',
-      'Organizar um plano de acompanhamento com a profissional.',
+      'Dificuldades de leitura e escrita',
+      'Dificuldades relacionadas à matemática',
+      'Organização e estratégias de estudo',
+      'Desenvolvimento de habilidades cognitivas relacionadas à aprendizagem',
+      'Construção de autonomia no processo de aprender',
     ],
-    audience:
-      'Estudantes e suas famílias. A faixa etária atendida será informada pela equipe.',
+    audience: 'Pessoas em acompanhamento dos processos de aprendizagem, e suas famílias.',
     howItWorks: [
-      'A família entra em contato e descreve, de forma breve, o motivo do pedido.',
-      'A equipe indica se o atendimento psicopedagógico responde a essa demanda.',
-      'Frequência e condições práticas são informadas fora deste texto.',
+      'O acompanhamento parte da compreensão dos processos de aprendizagem de cada pessoa.',
+      'A família ou a pessoa interessada entra em contato pelo WhatsApp ou pela página de contato.',
+      'A equipe combina as estratégias e a disponibilidade de horários.',
     ],
   }),
   page({
@@ -180,28 +255,70 @@ export const services: Service[] = [
     howItWorks: [
       'O contato inicial distingue avaliação e atendimento, quando essa diferença importar.',
       'A profissional apresenta as etapas antes do início.',
-      'O prazo de devolutiva não está publicado porque depende de cada processo.',
+      'O prazo de devolutiva é informado pela equipe, porque depende de cada processo.',
     ],
   }),
   page({
     slug: 'acompanhamento-pedagogico',
-    title: 'Acompanhamento pedagógico',
+    title: 'Intervenção pedagógica',
     category: 'aprendizagem',
-    summary: 'Apoio pedagógico para organizar os estudos e sustentar a aprendizagem.',
+    summary: 'Desenvolvimento de habilidades acadêmicas no nível de aprendizagem de cada criança.',
     description: [
-      'O acompanhamento pedagógico é um serviço de aprendizagem. O contraturno escolar, atividade complementar com página própria, não se confunde automaticamente com este atendimento.',
-      'A equipe indica qual formato responde melhor a cada pedido. Horários e valores não estão publicados.',
+      'A intervenção pedagógica é direcionada ao desenvolvimento e ao fortalecimento de habilidades acadêmicas, considerando o nível de aprendizagem e as necessidades educacionais de cada criança.',
+      'São utilizadas atividades e estratégias planejadas para favorecer a evolução das competências escolares.',
     ],
     objectives: [
-      'Apoiar a organização dos estudos.',
-      'Acompanhar atividades pedagógicas conforme a necessidade do estudante.',
-      'Manter diálogo com a família sobre o percurso.',
+      'Desenvolver e fortalecer habilidades acadêmicas.',
+      'Considerar o nível de aprendizagem e as necessidades educacionais de cada criança.',
+      'Favorecer a evolução das competências escolares com atividades e estratégias planejadas.',
     ],
-    audience: 'Estudantes que buscam apoio pedagógico. A faixa etária é informada pela equipe.',
+    audience: 'Crianças em acompanhamento do desenvolvimento de habilidades acadêmicas.',
     howItWorks: [
-      'A família apresenta o pedido pelo WhatsApp ou pela página de contato.',
-      'A equipe esclarece a diferença, no caso concreto, entre acompanhamento e contraturno.',
-      'O início depende de disponibilidade, informada diretamente.',
+      'As atividades são planejadas de acordo com o nível de aprendizagem e as necessidades educacionais de cada criança.',
+      'O contato é feito pelo WhatsApp ou pela página de contato.',
+      'A equipe informa como o acompanhamento acontece e a disponibilidade de horários.',
+    ],
+  }),
+  page({
+    slug: 'alfabetizacao',
+    title: 'Alfabetização',
+    category: 'aprendizagem',
+    summary: 'Construção das habilidades de leitura e escrita, no ritmo de cada criança.',
+    description: [
+      'A alfabetização é uma etapa fundamental do desenvolvimento.',
+      'Nosso trabalho busca favorecer a construção das habilidades de leitura e escrita, respeitando o ritmo de aprendizagem e utilizando estratégias adequadas às necessidades de cada criança.',
+    ],
+    objectives: [
+      'Favorecer a construção das habilidades de leitura e escrita.',
+      'Respeitar o ritmo de aprendizagem de cada criança.',
+      'Utilizar estratégias adequadas às necessidades de cada criança.',
+    ],
+    audience: 'Crianças em processo de alfabetização.',
+    howItWorks: [
+      'O trabalho favorece a leitura e a escrita com estratégias adequadas ao ritmo de cada criança.',
+      'O contato é feito pelo WhatsApp ou pela página de contato.',
+      'A equipe informa o formato do acompanhamento e a disponibilidade de horários.',
+    ],
+  }),
+  page({
+    slug: 'educacao-inclusiva',
+    title: 'Educação inclusiva',
+    category: 'aprendizagem',
+    summary: 'Estratégias individualizadas, recursos de acessibilidade e práticas inclusivas.',
+    description: [
+      'Acreditamos que todas as pessoas devem ter oportunidades de aprendizagem e participação.',
+      'Por isso, valorizamos estratégias pedagógicas individualizadas, recursos de acessibilidade e práticas inclusivas que considerem as diferentes formas de comunicação, interação e aprendizagem.',
+    ],
+    objectives: [
+      'Favorecer oportunidades de aprendizagem e participação.',
+      'Valorizar estratégias pedagógicas individualizadas e recursos de acessibilidade.',
+      'Considerar as diferentes formas de comunicação, interação e aprendizagem.',
+    ],
+    audience: 'Pessoas que se beneficiam de práticas pedagógicas inclusivas e de recursos de acessibilidade.',
+    howItWorks: [
+      'As estratégias consideram as diferentes formas de comunicação, interação e aprendizagem.',
+      'O contato é feito pelo WhatsApp ou pela página de contato.',
+      'A equipe apresenta as possibilidades de acompanhamento e a disponibilidade de horários.',
     ],
   }),
   {
@@ -209,7 +326,8 @@ export const services: Service[] = [
     slug: 'contraturno-escolar',
     title: 'Contraturno escolar',
     category: 'educacao',
-    summary: 'Período complementar à escola, com proposta pedagógica e turmas de manhã e de tarde.',
+    summary:
+      'Acompanhamento pedagógico para aprender, desenvolver habilidades e conquistar autonomia.',
     href: '/contraturno-escolar/',
   },
   {
@@ -217,157 +335,134 @@ export const services: Service[] = [
     slug: 'colonia-de-ferias',
     title: 'Colônia de férias',
     category: 'educacao',
-    summary: 'Programação sazonal, com atividades recreativas, educativas e artísticas.',
+    summary: 'Férias para brincar, descobrir, criar e desenvolver.',
     href: '/colonia-de-ferias/',
   },
   page({
     slug: 'supervisao-clinica-individual',
     title: 'Supervisão clínica individual',
     category: 'formacao',
-    summary: 'Supervisão clínica individual para profissionais.',
-    description: [
-      'A supervisão clínica individual é um espaço de formação em serviço para profissionais que desejam discutir sua prática.',
-      'O Núcleo não publica, neste site, carga horária reconhecida por conselho, certificado ou valor. Essas condições, quando existirem, serão informadas pela equipe.',
-    ],
+    summary: 'Supervisão individual para análise de casos, estratégias e raciocínio clínico.',
+    description: [supervisao, 'Modalidades: supervisão individual e supervisão em grupo. Esta página apresenta a supervisão individual.'],
     objectives: [
-      'Oferecer um espaço reservado para a discussão da prática profissional.',
-      'Apoiar a reflexão técnica de quem atende.',
-      'Esclarecer formato e condições no contato.',
+      'Oferecer suporte para análise de casos.',
+      'Discutir estratégias de intervenção.',
+      'Apoiar o planejamento de objetivos e o desenvolvimento do raciocínio clínico.',
     ],
-    audience:
-      'Profissionais que buscam supervisão. A formação de origem exigida, se houver, será informada pela equipe e não está definida nesta página.',
+    audience: 'Profissionais. Modalidade: supervisão individual.',
     howItWorks: [
-      'O profissional entra em contato e apresenta o interesse pela supervisão.',
-      'A equipe explica o formato individual.',
-      'Não há turma ou valor publicados enquanto o Núcleo não os definir.',
+      'A supervisão oferece suporte para análise de casos, discussão de estratégias, planejamento de objetivos e raciocínio clínico.',
+      'O profissional entra em contato pelo WhatsApp ou pela página de contato.',
+      'A equipe informa o formato individual e a disponibilidade.',
     ],
   }),
   page({
     slug: 'supervisao-clinica-em-grupo',
     title: 'Supervisão clínica em grupo',
     category: 'formacao',
-    summary: 'Supervisão clínica em grupo para profissionais.',
-    description: [
-      'A supervisão em grupo reúne profissionais para discussão técnica da prática, em formato coletivo.',
-      'Vagas, encontros e investimento não estão publicados. Não há calendário aberto nesta página.',
-    ],
+    summary: 'Supervisão em grupo para análise de casos, estratégias e raciocínio clínico.',
+    description: [supervisao, 'Modalidades: supervisão individual e supervisão em grupo. Esta página apresenta a supervisão em grupo.'],
     objectives: [
-      'Propiciar discussão da prática entre profissionais.',
-      'Organizar um espaço de estudo e reflexão.',
-      'Informar a composição do grupo quando houver turma.',
+      'Oferecer suporte para análise de casos em grupo.',
+      'Discutir estratégias de intervenção.',
+      'Apoiar o planejamento de objetivos e o desenvolvimento do raciocínio clínico.',
     ],
-    audience:
-      'Profissionais interessados em supervisão coletiva. O perfil de cada grupo é definido quando uma turma for aberta.',
+    audience: 'Profissionais. Modalidade: supervisão em grupo.',
     howItWorks: [
-      'Consulte também a agenda de Cursos e eventos.',
-      'Se não houver turma publicada, não há inscrição aberta.',
-      'Dúvidas sobre uma futura turma podem ser enviadas pelo WhatsApp.',
+      'A supervisão em grupo reúne profissionais para reflexão, orientação e aprimoramento da prática.',
+      'O profissional entra em contato pelo WhatsApp ou pela página de contato.',
+      'A equipe informa o formato do grupo e a disponibilidade.',
     ],
   }),
   page({
     slug: 'formacao-e-capacitacao',
-    title: 'Formação e capacitação de profissionais',
+    title: 'Cursos e capacitações',
     category: 'formacao',
-    summary: 'Formações e capacitações anunciadas quando houver turma confirmada.',
+    summary:
+      'Formações para profissionais e estudantes aprofundarem conhecimentos e competências práticas.',
     description: [
-      'Esta frente reúne cursos, palestras, workshops, mentorias e outras atividades de formação profissional.',
-      'Cada edição confirmada entra na agenda de Cursos e eventos. Enquanto a agenda estiver vazia, não há data nem inscrição aberta.',
+      'Oferecemos formações voltadas a profissionais e estudantes interessados em aprofundar conhecimentos e desenvolver competências para a atuação prática.',
     ],
-    objectives: [
-      'Divulgar atividades de formação quando forem confirmadas.',
-      'Apresentar público, formato e condições de cada edição.',
-      'Separar a apresentação institucional do calendário.',
-    ],
+    objectivesLabel: 'Temas',
+    objectives: temasFormacao,
     audience:
-      'Profissionais e pessoas interessadas nas atividades anunciadas. O público específico vem na ficha de cada edição.',
+      'Profissionais e estudantes interessados em aprofundar conhecimentos e desenvolver competências para a atuação prática.',
     howItWorks: [
-      'Acompanhe a página de Cursos e eventos.',
-      'Agenda vazia significa que não há turma com inscrição aberta.',
-      'Pedidos de informação seguem pelo WhatsApp.',
+      'As formações são anunciadas na agenda de Cursos e eventos quando a edição está confirmada.',
+      'Tema, público e condições de cada turma constam da ficha publicada.',
+      'Informações também podem ser pedidas pelo WhatsApp.',
     ],
   }),
   page({
     slug: 'cursos',
     title: 'Cursos',
     category: 'formacao',
-    summary: 'Cursos de formação, publicados somente quando houver edição confirmada.',
+    summary: 'Cursos de formação para a atuação em saúde, educação e desenvolvimento humano.',
     description: [
-      'Cursos são atividades formativas com percurso próprio, diferentes de uma palestra avulsa ou de um workshop.',
-      'Nome, descrição, público, formato, data, horário e investimento serão informados na ficha da edição. Nenhum desses dados é inventado aqui.',
+      'Os cursos integram as formações do Núcleo, voltadas a profissionais e estudantes que desejam aprofundar conhecimentos e desenvolver competências para a atuação prática.',
+      'Cada edição confirmada é publicada na agenda de Cursos e eventos.',
+    ],
+    objectivesLabel: 'Temas',
+    objectives: temasFormacao,
+    audience:
+      'Profissionais e estudantes interessados em aprofundar conhecimentos e desenvolver competências para a atuação prática.',
+    howItWorks: [
+      'Acompanhe a agenda de Cursos e eventos.',
+      'Nome, público, formato, data, horário e investimento constam da ficha de cada edição confirmada.',
+      'A equipe pode ser consultada pelo WhatsApp.',
+    ],
+  }),
+  page({
+    slug: 'mentorias',
+    title: 'Mentorias profissionais',
+    category: 'formacao',
+    summary: 'Orientação para o desenvolvimento de competências específicas da atuação profissional.',
+    description: [
+      'Experiências direcionadas ao desenvolvimento de competências específicas, com orientação e aprofundamento de temas relacionados à atuação profissional.',
     ],
     objectives: [
-      'Explicar o lugar dos cursos na formação oferecida pelo Núcleo.',
-      'Direcionar a pessoa à agenda atual.',
-      'Receber pedidos de informação pelo WhatsApp.',
+      'Desenvolver competências específicas da atuação profissional.',
+      'Oferecer orientação e aprofundamento de temas relacionados à prática.',
     ],
-    audience: 'O público de cada curso é definido na edição, não de forma genérica nesta página.',
+    audience: 'Profissionais interessados em desenvolver competências específicas.',
     howItWorks: [
-      'Abra a agenda de Cursos e eventos.',
-      'Na ausência de fichas publicadas, não há curso com inscrição aberta.',
-      'A equipe pode ser consultada pelo WhatsApp.',
+      'Cada mentoria é direcionada ao desenvolvimento de competências específicas.',
+      'O interesse é apresentado pelo WhatsApp ou pela página de contato.',
+      'A equipe informa formato e disponibilidade.',
     ],
   }),
   page({
     slug: 'palestras',
     title: 'Palestras',
     category: 'formacao',
-    summary: 'Palestras sobre desenvolvimento, aprendizagem e prática profissional.',
-    description: [
-      'Palestras são encontros de divulgação e estudo, com tema e duração próprios de cada convite.',
-      'Não há palestra com data marcada neste site enquanto a agenda estiver vazia.',
-    ],
+    summary: 'Encontros formativos para instituições, equipes, escolas e profissionais.',
+    description: [palestrasEWorkshops],
     objectives: [
-      'Apresentar o formato de palestra.',
-      'Publicar somente eventos confirmados.',
-      'Informar local ou meio, horário e inscrição na ficha da edição.',
+      'Ampliar conhecimentos sobre saúde, educação, inclusão e desenvolvimento humano.',
+      'Destinar os encontros a instituições, equipes, escolas e profissionais.',
     ],
-    audience: 'O público é definido em cada palestra.',
+    audience: 'Instituições, equipes, escolas e profissionais.',
     howItWorks: [
-      'Verifique a agenda.',
-      'Use o WhatsApp para perguntar sobre uma palestra ainda não publicada.',
-      'Não envie dados de saúde nesse contato.',
+      'Os encontros são destinados a instituições, equipes, escolas e profissionais.',
+      'Edições confirmadas entram na agenda de Cursos e eventos.',
+      'Dúvidas podem ser enviadas pelo WhatsApp.',
     ],
   }),
   page({
     slug: 'workshops',
     title: 'Workshops',
     category: 'formacao',
-    summary: 'Encontros práticos de curta duração, anunciados a cada edição.',
-    description: [
-      'Workshops são atividades pontuais, em geral mais práticas do que uma palestra.',
-      'Tema, duração e condições só aparecem quando o Núcleo confirmar uma edição.',
-    ],
+    summary: 'Encontros formativos para instituições, equipes, escolas e profissionais.',
+    description: [palestrasEWorkshops],
     objectives: [
-      'Reservar um formato próprio para encontros práticos.',
-      'Evitar a divulgação de turmas que ainda não existem.',
-      'Concentrar a inscrição na ficha do evento ou no WhatsApp.',
+      'Ampliar conhecimentos sobre saúde, educação, inclusão e desenvolvimento humano.',
+      'Destinar os encontros a instituições, equipes, escolas e profissionais.',
     ],
-    audience: 'Definido em cada workshop.',
+    audience: 'Instituições, equipes, escolas e profissionais.',
     howItWorks: [
-      'A agenda reúne as edições confirmadas.',
-      'Sem edição publicada, não há vagas abertas.',
-      'A consulta pode ser feita pelo WhatsApp.',
-    ],
-  }),
-  page({
-    slug: 'mentorias',
-    title: 'Mentorias',
-    category: 'formacao',
-    summary: 'Mentorias de desenvolvimento profissional, em formato a combinar.',
-    description: [
-      'Mentorias são acompanhamentos formativos mais próximos, individuais ou em pequeno grupo, conforme a edição.',
-      'O formato não está fixado nesta página. Cada mentoria publicada trará público, encontros e condições.',
-    ],
-    objectives: [
-      'Apresentar a mentoria como frente de formação.',
-      'Combinar o formato somente quando houver uma edição real.',
-      'Manter valores e datas fora do ar até a confirmação.',
-    ],
-    audience: 'Profissionais interessados, com o perfil detalhado em cada mentoria.',
-    howItWorks: [
-      'Consulte a agenda de Cursos e eventos.',
-      'Se não houver mentoria listada, o contato pelo WhatsApp é apenas informativo.',
-      'A equipe responde sobre a possibilidade de uma próxima edição.',
+      'Os encontros são destinados a instituições, equipes, escolas e profissionais.',
+      'Edições confirmadas entram na agenda de Cursos e eventos.',
+      'Dúvidas podem ser enviadas pelo WhatsApp.',
     ],
   }),
 ];
@@ -398,7 +493,7 @@ export function relatedServices(slug: string): ServicePage[] {
 export const homeHighlights: { title: string; text: string; href: string }[] = [
   {
     title: 'Psicologia',
-    text: 'Atendimento psicológico infantil e adulto.',
+    text: 'Atendimento psicológico para crianças e adultos.',
     href: url('/especialidades#saude'),
   },
   {
@@ -408,23 +503,23 @@ export const homeHighlights: { title: string; text: string; href: string }[] = [
   },
   {
     title: 'Psicopedagogia',
-    text: 'Atendimento e avaliação psicopedagógica.',
-    href: url('/especialidades#aprendizagem'),
+    text: 'Compreensão dos processos de aprendizagem e estratégias individualizadas.',
+    href: url('/especialidades/atendimento-psicopedagogico'),
   },
   {
-    title: 'Pedagogia',
-    text: 'Acompanhamento do desenvolvimento pedagógico e da aprendizagem.',
-    href: url('/especialidades#aprendizagem'),
+    title: 'Intervenção pedagógica',
+    text: 'Desenvolvimento de habilidades acadêmicas no nível de cada criança.',
+    href: url('/especialidades/acompanhamento-pedagogico'),
   },
   {
     title: 'Orientação parental',
-    text: 'Espaço de orientação para mães, pais e responsáveis.',
+    text: 'Suporte às famílias na compreensão do comportamento e do desenvolvimento.',
     href: url('/especialidades/orientacao-parental'),
   },
   {
-    title: 'Acompanhamento pedagógico',
-    text: 'Apoio para organizar e sustentar os estudos.',
-    href: url('/especialidades/acompanhamento-pedagogico'),
+    title: 'Alfabetização',
+    text: 'Construção das habilidades de leitura e escrita, no ritmo de cada criança.',
+    href: url('/especialidades/alfabetizacao'),
   },
   {
     title: 'Supervisão clínica',
@@ -433,7 +528,7 @@ export const homeHighlights: { title: string; text: string; href: string }[] = [
   },
   {
     title: 'Formação profissional',
-    text: 'Cursos, palestras, workshops e mentorias.',
+    text: 'Cursos, mentorias, palestras e workshops.',
     href: url('/cursos-e-eventos'),
   },
 ];

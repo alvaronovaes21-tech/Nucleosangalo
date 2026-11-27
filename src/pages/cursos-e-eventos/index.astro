@@ -16,13 +16,13 @@ const eventos = (await getCollection('eventos', ({ data }) => data.draft !== tru
 ---
 
 <BaseLayout
-  title="Cursos e eventos"
-  description="Cursos, palestras, workshops, mentorias e formações do Núcleo San’Galo. A agenda só lista edições confirmadas."
+  title="Formação e desenvolvimento profissional"
+  description="Formação e desenvolvimento profissional do Núcleo San’Galo: cursos, supervisões, palestras, workshops e mentorias."
 >
   <PageHero
     eyebrow="Formação"
-    title="Cursos e eventos"
-    lede="A agenda fica vazia de propósito quando não há turma confirmada. Cada edição publicada traz público, formato, data e condições reais."
+    title="Formação e desenvolvimento profissional"
+    lede="Conhecimento que transforma a prática."
   >
     <Breadcrumbs slot="crumbs" items={[{ label: 'Início', href: '/' }, { label: 'Cursos e eventos', href: '/cursos-e-eventos/' }]} />
   </PageHero>
@@ -31,7 +31,7 @@ const eventos = (await getCollection('eventos', ({ data }) => data.draft !== tru
     <div class="container">
       <div class="section-head">
         <h2>Formatos</h2>
-        <p class="lede">A apresentação de cada formato está em uma página própria. As datas ficam nesta agenda.</p>
+        <p class="lede">Experiências formativas voltadas à ampliação do conhecimento e ao aprimoramento das práticas em saúde, educação e desenvolvimento humano.</p>
       </div>
       <div class="card-grid">
         {
@@ -78,8 +78,8 @@ const eventos = (await getCollection('eventos', ({ data }) => data.draft !== tru
   </section>
 
   <CtaBand
-    title="Quer ser avisado sobre uma formação?"
-    text="Fale com a equipe pelo WhatsApp. Não publique nem envie dados de saúde."
+    title="Aprender, compartilhar e evoluir"
+    text="Nosso compromisso é aproximar conhecimento e prática, contribuindo para uma atuação profissional mais consciente, responsável e qualificada. Conheça nossa agenda de cursos, supervisões e capacitações."
     primary={{ href: whatsappLink(messages.cursos), label: 'Falar sobre formações', external: true }}
     secondary={{ href: url('/contato'), label: 'Página de contato' }}
   />

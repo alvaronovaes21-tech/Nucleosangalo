@@ -16,7 +16,20 @@ export const colonia = {
   datas: null as string | null,
   horarios: null as string | null,
   faixaEtaria: null as string | null,
-  programacao: [] as string[],
+  programacao: [
+    'Oficinas criativas e artísticas',
+    'Experiências científicas',
+    'Atividades sensoriais',
+    'Culinária infantil',
+    'Jogos e brincadeiras dirigidas',
+    'Contação de histórias',
+    'Atividades de movimento',
+    'Dinâmicas de socialização',
+    'Experiências de criatividade e imaginação',
+    'Jiu-jitsu kids',
+    'Capoeira kids',
+    'Funcional kids',
+  ],
   recreativas: [] as string[],
   educativas: [] as string[],
   artisticas: [] as string[],
@@ -28,6 +41,23 @@ export const colonia = {
 };
 
 export const coloniaIntro = [
-  'A Colônia de Férias do Núcleo San’Galo é uma programação sazonal, com atividades recreativas, educativas e artísticas.',
-  'Cada edição tem tema, datas, horários e condições de inscrição próprios. Esses dados são publicados nesta página somente quando a equipe os confirma. Não há datas nem valores fictícios.',
+  'As férias são uma oportunidade especial para experimentar coisas novas, fazer amizades, explorar a criatividade e aprender brincando.',
+  'A Colônia de Férias do Núcleo San’Galo de Desenvolvimento oferece uma programação de atividades lúdicas, educativas e recreativas, planejadas para proporcionar experiências significativas durante o período de recesso escolar.',
+];
+
+export const coloniaBlocks = [
+  {
+    title: 'Brincar também é desenvolver!',
+    text: 'Por meio das brincadeiras e experiências, as crianças têm oportunidades de exercitar habilidades importantes, como comunicação, criatividade, cooperação, resolução de problemas, autonomia e interação social.',
+  },
+  {
+    title: 'Um ambiente de acolhimento e diversão',
+    text: 'Nossa proposta une diversão, intencionalidade pedagógica e respeito às particularidades de cada criança. Cada edição conta com uma programação própria, organizada de acordo com a faixa etária, o período e as atividades propostas.',
+  },
+];
+
+export const coloniaClosing = [
+  'Prepare-se para viver novas experiências!',
+  'Entre em contato para conhecer as próximas edições, programação, faixa etária, datas e condições de inscrição.',
+  'Férias com experiências que ficam na memória!',
 ];

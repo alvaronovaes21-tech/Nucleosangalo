@@ -5,7 +5,7 @@ import ContactForm from '../components/ContactForm.astro';
 import FaqList from '../components/FaqList.astro';
 import PageHero from '../components/PageHero.astro';
 import { faqs } from '../data/faq';
-import { site } from '../data/site';
+import { contactSection, site } from '../data/site';
 import { jsonLd } from '../lib/format';
 import { isEmail, isHttpsUrl } from '../lib/safe-url';
 import { messages, whatsappLink } from '../lib/whatsapp';
@@ -25,14 +25,14 @@ const instagram = isHttpsUrl(site.instagram) ? site.instagram : null;
 ---
 
 <BaseLayout
-  title="Contato"
-  description="Fale com o Núcleo San’Galo pelo WhatsApp oficial, veja a localização e use o formulário quando o envio seguro estiver ativo."
+  title={contactSection.title}
+  description="Fale com o Núcleo San’Galo pelo WhatsApp, pelo e-mail nucleosangalo@gmail.com ou na Av. Professor Manoel Ribeiro, 1292, Stiep, Salvador."
 >
   <script slot="head" type="application/ld+json" set:html={jsonLd(faqData)} />
   <PageHero
     eyebrow="Fale conosco"
-    title="Contato"
-    lede="O WhatsApp é o canal ativo. O formulário está pronto na interface, mas ainda não envia nem guarda dados."
+    title={contactSection.title}
+    lede={contactSection.subtitle}
   >
     <Breadcrumbs slot="crumbs" items={[{ label: 'Início', href: '/' }, { label: 'Contato', href: '/contato/' }]} />
   </PageHero>
@@ -40,18 +40,27 @@ const instagram = isHttpsUrl(site.instagram) ? site.instagram : null;
   <section class="section">
     <div class="container form-layout">
       <div class="stack">
+        <div class="prose">
+          {contactSection.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
         <article class="map-panel">
           <h2>WhatsApp</h2>
-          <p>Canal oficial informado pelo Núcleo.</p>
+          <p>{contactSection.cta}</p>
           <p class="fine">{site.whatsappLabel}</p>
           <a class="btn btn-whatsapp" href={wa} target="_blank" rel="noopener noreferrer">
-            Falar pelo WhatsApp<span class="sr-only"> (abre em nova aba)</span>
+            Fale com nossa equipe pelo WhatsApp<span class="sr-only"> (abre em nova aba)</span>
           </a>
+        </article>
+        <article class="map-panel">
+          <h2>{contactSection.helpTitle}</h2>
+          <ul class="plain-list">
+            {contactSection.help.map((item) => <li>{item}</li>)}
+          </ul>
         </article>
         <article class="map-panel">
           <h2>Localização</h2>
           <p>{site.address ?? 'O endereço completo será publicado quando o Núcleo o informar.'}</p>
-          <p>O mapa incorporado também depende desse endereço. Até lá, a localização oficial abre no Google Maps.</p>
+          <p>A localização oficial também abre no Google Maps.</p>
           <a class="btn btn-primary" href={site.mapsUrl} target="_blank" rel="noopener noreferrer">
             Como chegar<span class="sr-only"> (abre em nova aba)</span>
           </a>
@@ -66,7 +75,7 @@ const instagram = isHttpsUrl(site.instagram) ? site.instagram : null;
             {
               instagram ? (
                 <a href={instagram} target="_blank" rel="noopener noreferrer">
-                  Abrir perfil<span class="sr-only"> (abre em nova aba)</span>
+                  {site.instagramHandle}<span class="sr-only"> (abre em nova aba)</span>
                 </a>
               ) : (
                 <span class="pending">A incluir</span>

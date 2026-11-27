@@ -1,6 +1,5 @@
 /**
- * Dados confirmados e campos ainda vazios.
- * Preencha somente o que o Núcleo autorizar. Não invente endereço, e-mail ou redes.
+ * Dados institucionais confirmados pelo Núcleo.
  * O logotipo oficial entra em `logo` com um caminho local, por exemplo `/images/logo.svg`.
  */
 export const site = {
@@ -21,7 +20,28 @@ export const site = {
   logoIncludesWordmark: false,
   heroImage: null as string | null,
   heroImageAlt: 'Fotografia institucional do Núcleo San’Galo de Desenvolvimento',
-  email: null as string | null,
-  instagram: null as string | null,
-  address: null as string | null,
+  email: 'nucleosangalo@gmail.com' as string | null,
+  instagram: 'https://instagram.com/nucleosangalo' as string | null,
+  instagramHandle: '@nucleosangalo',
+  address: 'Av. Professor Manoel Ribeiro, 1292, Stiep, Salvador.' as string | null,
+};
+
+export const contactSection = {
+  title: 'Entre em contato',
+  subtitle: 'Estamos aqui para acolher você.',
+  paragraphs: [
+    'Se você deseja conhecer nossos serviços, esclarecer dúvidas ou encontrar o acompanhamento mais adequado às suas necessidades, será um prazer conversar.',
+    'Nossa equipe está disponível para apresentar as possibilidades de atendimento e orientar você sobre os próximos passos.',
+  ],
+  helpTitle: 'Como podemos ajudar?',
+  help: [
+    'Agendamentos de atendimentos.',
+    'Informações sobre especialidades.',
+    'Avaliação neuropsicológica.',
+    'Acompanhamento psicopedagógico.',
+    'Contraturno escolar.',
+    'Cursos, supervisões e capacitações.',
+    'Informações institucionais.',
+  ],
+  cta: 'Fale com nossa equipe pelo WhatsApp. Será um prazer receber você no Núcleo San’Galo de Desenvolvimento.',
 };
